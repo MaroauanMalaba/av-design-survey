@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Fragebogen — AV GmbH CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      input[type=color] { -webkit-appearance: none; border: 1px solid #d4d4d4; border-radius: 8px; width: 60px; height: 40px; cursor: pointer; padding: 2px; }
+      .pill { @apply border border-neutral-300 rounded-full px-3 py-1.5 text-sm cursor-pointer hover:bg-neutral-50; }
+      .pill.active { @apply bg-neutral-900 text-white border-neutral-900; }
+    </style>
+  </head>
+  <body class="bg-neutral-50 text-neutral-900">
+    <div class="max-w-3xl mx-auto px-6 py-12">
+      <header class="mb-10 text-center">
+        <div class="inline-block px-3 py-1 rounded-full bg-neutral-900 text-white text-xs font-medium mb-4">Design Fragebogen</div>
+        <h1 class="text-3xl font-bold mb-3">AV GmbH CRM — Design Briefing</h1>
+        <p class="text-neutral-600 text-base">30 kurze Fragen, ca. 8–12 Minuten. Hilft uns das CRM exakt auf dein Brand-Gefühl zu trimmen.</p>
+      </header>
+
+      <form id="qf" class="space-y-8">
+        <!-- Brand & Identity -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">1. Brand & Identität</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">1. Firmen-/Markenname (falls anders als "AV GmbH")</label>
+            <input name="q1_brand_name" type="text" class="w-full border border-neutral-300 rounded-md px-3 py-2" placeholder="AV GmbH" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">2. Slogan oder Claim (optional)</label>
+            <input name="q2_slogan" type="text" class="w-full border border-neutral-300 rounded-md px-3 py-2" placeholder="z.B. Finanzen einfach gemacht" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">3. Welche 3 Wörter beschreiben deine Marke?</label>
+            <input name="q3_brand_words" type="text" class="w-full border border-neutral-300 rounded-md px-3 py-2" placeholder="z.B. seriös, modern, persönlich" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">4. Welche Marken/Apps gefallen dir vom Design her? (Inspiration)</label>
+            <textarea name="q4_inspiration" rows="2" class="w-full border border-neutral-300 rounded-md px-3 py-2" placeholder="z.B. Linear, Notion, Pipedrive, Apple…"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">5. Logo-Status</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q5_logo" value="vorhanden" class="hidden" />Logo vorhanden</label>
+              <label class="pill"><input type="radio" name="q5_logo" value="in_arbeit" class="hidden" />In Arbeit</label>
+              <label class="pill"><input type="radio" name="q5_logo" value="keins" class="hidden" />Noch keins</label>
+              <label class="pill"><input type="radio" name="q5_logo" value="redesign" class="hidden" />Redesign nötig</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Color Palette -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">2. Farbpalette</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">6. Primärfarbe (Akzent für Buttons, Links)</label>
+            <div class="flex items-center gap-3">
+              <input name="q6_primary" type="color" value="#171717" />
+              <input name="q6_primary_hex" type="text" class="flex-1 border border-neutral-300 rounded-md px-3 py-2 font-mono text-sm" placeholder="#171717" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">7. Sekundärfarbe / Akzent</label>
+            <div class="flex items-center gap-3">
+              <input name="q7_secondary" type="color" value="#e5e5e5" />
+              <input name="q7_secondary_hex" type="text" class="flex-1 border border-neutral-300 rounded-md px-3 py-2 font-mono text-sm" placeholder="#e5e5e5" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">8. Hintergrund-Stil</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q8_bg" value="weiss" class="hidden" />Reinweiß</label>
+              <label class="pill"><input type="radio" name="q8_bg" value="warmweiss" class="hidden" />Warmweiß / Off-White</label>
+              <label class="pill"><input type="radio" name="q8_bg" value="hellgrau" class="hidden" />Hellgrau</label>
+              <label class="pill"><input type="radio" name="q8_bg" value="dunkel" class="hidden" />Dunkel-Modus</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">9. Statusfarben (Positiv / Warnung / Fehler)</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q9_status" value="gedeckt" class="hidden" />Gedeckt (50er-Pastelle) — Excel-Vibe</label>
+              <label class="pill"><input type="radio" name="q9_status" value="kraeftig" class="hidden" />Kräftig (500er) — Klare Signale</label>
+              <label class="pill"><input type="radio" name="q9_status" value="neon" class="hidden" />Neon / Akzent — Modern, jung</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">3. Typografie</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">10. Schrift-Stil</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q10_font" value="modern_sans" class="hidden" />Modern Sans (Inter, Geist)</label>
+              <label class="pill"><input type="radio" name="q10_font" value="classic_sans" class="hidden" />Klassisch (Helvetica, Arial)</label>
+              <label class="pill"><input type="radio" name="q10_font" value="serif" class="hidden" />Serif (Klassisch, seriös)</label>
+              <label class="pill"><input type="radio" name="q10_font" value="display" class="hidden" />Display / Verspielt</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">11. Schriftgröße-Gefühl</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q11_size" value="kompakt" class="hidden" />Kompakt / Dense (Excel-Style)</label>
+              <label class="pill"><input type="radio" name="q11_size" value="standard" class="hidden" />Standard</label>
+              <label class="pill"><input type="radio" name="q11_size" value="grosszuegig" class="hidden" />Großzügig (mehr Atemraum)</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">12. Headlines</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q12_headings" value="schmal" class="hidden" />Schmal & Klar</label>
+              <label class="pill"><input type="radio" name="q12_headings" value="bold" class="hidden" />Bold & Self-Confident</label>
+              <label class="pill"><input type="radio" name="q12_headings" value="display" class="hidden" />Display / Statement</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Buttons & CTAs -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">4. Buttons & CTAs</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">13. Button-Form</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q13_btn_shape" value="eckig" class="hidden" />Eckig (radius 4-6px)</label>
+              <label class="pill"><input type="radio" name="q13_btn_shape" value="rund" class="hidden" />Abgerundet (8-12px)</label>
+              <label class="pill"><input type="radio" name="q13_btn_shape" value="pill" class="hidden" />Pill / Komplett rund</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">14. Button-Stil</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q14_btn_style" value="solid" class="hidden" />Solid (gefüllt)</label>
+              <label class="pill"><input type="radio" name="q14_btn_style" value="outline" class="hidden" />Outline</label>
+              <label class="pill"><input type="radio" name="q14_btn_style" value="ghost" class="hidden" />Ghost (transparent)</label>
+              <label class="pill"><input type="radio" name="q14_btn_style" value="gradient" class="hidden" />Gradient</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">15. Hover-Effekt auf Buttons</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q15_btn_hover" value="darken" class="hidden" />Abdunkeln</label>
+              <label class="pill"><input type="radio" name="q15_btn_hover" value="scale" class="hidden" />Leicht skalieren</label>
+              <label class="pill"><input type="radio" name="q15_btn_hover" value="shadow" class="hidden" />Schatten</label>
+              <label class="pill"><input type="radio" name="q15_btn_hover" value="none" class="hidden" />Keiner</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layout & Spacing -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">5. Layout & Abstände</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">16. Datendichte (Tabellen, Listen)</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q16_density" value="dense" class="hidden" />Dense (Excel)</label>
+              <label class="pill"><input type="radio" name="q16_density" value="comfort" class="hidden" />Comfort</label>
+              <label class="pill"><input type="radio" name="q16_density" value="spacious" class="hidden" />Spacious</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">17. Karten / Panels</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q17_cards" value="flach" class="hidden" />Flach (nur Border)</label>
+              <label class="pill"><input type="radio" name="q17_cards" value="subtle_shadow" class="hidden" />Subtiler Schatten</label>
+              <label class="pill"><input type="radio" name="q17_cards" value="elevation" class="hidden" />Klare Elevation</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">18. Sidebar / Navigation</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q18_nav" value="schmal_icons" class="hidden" />Schmal nur Icons</label>
+              <label class="pill"><input type="radio" name="q18_nav" value="standard_text" class="hidden" />Standard mit Text</label>
+              <label class="pill"><input type="radio" name="q18_nav" value="top_horizontal" class="hidden" />Oben horizontal</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Animations & Motion -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">6. Animationen & Bewegung</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">19. Animations-Intensität</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q19_anim_level" value="keine" class="hidden" />Keine — pur funktional</label>
+              <label class="pill"><input type="radio" name="q19_anim_level" value="dezent" class="hidden" />Dezent (Fades, Hover)</label>
+              <label class="pill"><input type="radio" name="q19_anim_level" value="ausdrucksvoll" class="hidden" />Ausdrucksvoll (Springs)</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">20. Page-Übergänge</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q20_pages" value="instant" class="hidden" />Instant — kein Übergang</label>
+              <label class="pill"><input type="radio" name="q20_pages" value="fade" class="hidden" />Fade</label>
+              <label class="pill"><input type="radio" name="q20_pages" value="slide" class="hidden" />Slide</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">21. Erfolgs-Feedback (z.B. nach Submit)</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q21_success" value="toast" class="hidden" />Kleiner Toast</label>
+              <label class="pill"><input type="radio" name="q21_success" value="confetti" class="hidden" />Konfetti / Celebration</label>
+              <label class="pill"><input type="radio" name="q21_success" value="check_anim" class="hidden" />Animierter Haken</label>
+              <label class="pill"><input type="radio" name="q21_success" value="nichts" class="hidden" />Nichts</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">22. Loading-State</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q22_loading" value="spinner" class="hidden" />Spinner</label>
+              <label class="pill"><input type="radio" name="q22_loading" value="skeleton" class="hidden" />Skeleton-Screens</label>
+              <label class="pill"><input type="radio" name="q22_loading" value="progressbar" class="hidden" />Progressbar</label>
+              <label class="pill"><input type="radio" name="q22_loading" value="text" class="hidden" />Nur Text "Lädt…"</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Forms & Inputs -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">7. Formulare & Inputs</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">23. Input-Stil</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q23_input" value="border" class="hidden" />Border rundum</label>
+              <label class="pill"><input type="radio" name="q23_input" value="underline" class="hidden" />Nur Unterstrich</label>
+              <label class="pill"><input type="radio" name="q23_input" value="filled" class="hidden" />Filled / Background</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">24. Label-Position</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q24_label" value="oben" class="hidden" />Oben</label>
+              <label class="pill"><input type="radio" name="q24_label" value="floating" class="hidden" />Floating (Material)</label>
+              <label class="pill"><input type="radio" name="q24_label" value="placeholder" class="hidden" />Nur Placeholder</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">25. Validierung-Stil</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q25_validation" value="inline" class="hidden" />Inline (rot unter Feld)</label>
+              <label class="pill"><input type="radio" name="q25_validation" value="toast" class="hidden" />Toast oben</label>
+              <label class="pill"><input type="radio" name="q25_validation" value="summary" class="hidden" />Summary oben am Form</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Icons & Imagery -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">8. Icons & Bildsprache</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">26. Icon-Stil</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q26_icons" value="outline" class="hidden" />Outline (Lucide)</label>
+              <label class="pill"><input type="radio" name="q26_icons" value="solid" class="hidden" />Solid / Filled</label>
+              <label class="pill"><input type="radio" name="q26_icons" value="duotone" class="hidden" />Duotone</label>
+              <label class="pill"><input type="radio" name="q26_icons" value="emoji" class="hidden" />Emoji-Style</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">27. Empty-States</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q27_empty" value="text_only" class="hidden" />Nur Text</label>
+              <label class="pill"><input type="radio" name="q27_empty" value="icon_text" class="hidden" />Icon + Text</label>
+              <label class="pill"><input type="radio" name="q27_empty" value="illu_friendly" class="hidden" />Illustration freundlich</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">28. Avatar / Profilbilder</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="pill"><input type="radio" name="q28_avatar" value="rund" class="hidden" />Rund</label>
+              <label class="pill"><input type="radio" name="q28_avatar" value="rounded_square" class="hidden" />Abgerundetes Quadrat</label>
+              <label class="pill"><input type="radio" name="q28_avatar" value="eckig" class="hidden" />Eckig</label>
+              <label class="pill"><input type="radio" name="q28_avatar" value="initialen" class="hidden" />Nur Initialen (kein Bild)</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mini Features -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-6">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">9. Mini-Features</h2>
+
+          <div>
+            <label class="block text-sm font-medium mb-3">29. Welche Quality-of-Life-Features sind dir wichtig? (Mehrfach möglich)</label>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="dark_mode" /> Dark Mode Toggle</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="keyboard_shortcuts" /> Keyboard Shortcuts (Cmd+K Search)</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="search_global" /> Globale Suche überall</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="notifications" /> Push-Notifications</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="bulk_actions" /> Massenaktionen</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="export" /> Export (CSV / PDF)</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="filter_save" /> Filter speichern</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="multilingual" /> Mehrsprachig (DE/EN)</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="tour" /> Onboarding-Tour beim ersten Login</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="q29_features" value="audit_log" /> Audit-Log sichtbar</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">30. Was hast du sonst noch im Kopf? (Freitext, alles erlaubt)</label>
+            <textarea name="q30_notes" rows="4" class="w-full border border-neutral-300 rounded-md px-3 py-2" placeholder="Wünsche, Sorgen, Inspiration, was-wäre-wenn…"></textarea>
+          </div>
+        </section>
+
+        <!-- Submitter -->
+        <section class="bg-white border border-neutral-200 rounded-xl p-6 space-y-4">
+          <h2 class="text-xl font-semibold border-b border-neutral-200 pb-3">Deine Daten (für die Antwort)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">Name</label>
+              <input name="submitter_name" type="text" required class="w-full border border-neutral-300 rounded-md px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">E-Mail</label>
+              <input name="submitter_email" type="email" required class="w-full border border-neutral-300 rounded-md px-3 py-2" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Submit -->
+        <div class="flex flex-col items-center gap-3 pt-2">
+          <button type="submit" id="submit-btn" class="w-full sm:w-auto bg-neutral-900 text-white px-8 py-3 rounded-md font-medium hover:bg-neutral-800 transition">Antworten absenden</button>
+          <p class="text-xs text-neutral-500">Deine Antworten werden direkt an Kira übermittelt.</p>
+        </div>
+      </form>
+
+      <!-- Success Screen -->
+      <div id="success" class="hidden bg-white border border-emerald-200 rounded-xl p-10 text-center mt-8">
+        <div class="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <h2 class="text-2xl font-semibold mb-2">Danke! 🙏</h2>
+        <p class="text-neutral-600">Deine Antworten sind angekommen. Kira meldet sich zeitnah.</p>
+      </div>
+    </div>
+
+    <script>
+      // Pill toggle behavior
+      document.querySelectorAll('label.pill input').forEach(input => {
+        input.addEventListener('change', e => {
+          const groupName = e.target.name;
+          document.querySelectorAll(`input[name="${groupName}"]`).forEach(i => {
+            i.closest('label').classList.toggle('active', i.checked);
+          });
+        });
+      });
+
+      // Sync color picker → hex input
+      ['q6','q7'].forEach(prefix => {
+        const colorInput = document.querySelector(`input[name="${prefix}_primary"], input[name="${prefix}_secondary"]`);
+        const hexInput = document.querySelector(`input[name="${prefix}_primary_hex"], input[name="${prefix}_secondary_hex"]`);
+        if (colorInput && hexInput) {
+          colorInput.addEventListener('input', () => hexInput.value = colorInput.value);
+          hexInput.addEventListener('input', () => {
+            if (/^#[0-9a-f]{6}$/i.test(hexInput.value)) colorInput.value = hexInput.value;
+          });
+          hexInput.value = colorInput.value;
+        }
+      });
+
+      // Form submit → Formsubmit.co (sends email directly to office@hisocial.at)
+      document.getElementById('qf').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Wird gesendet…';
+
+        const formData = new FormData(e.target);
+        // Add formsubmit config
+        formData.append('_subject', 'Design Fragebogen ausgefüllt – AV GmbH');
+        formData.append('_template', 'table');
+        formData.append('_captcha', 'false');
+
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/office@hisocial.at', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData,
+          });
+          if (!res.ok) throw new Error('Server error');
+          document.getElementById('qf').classList.add('hidden');
+          document.getElementById('success').classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = 'Antworten absenden';
+          alert('Fehler beim Senden. Bitte später nochmal versuchen.');
+        }
+      });
+    </script>
+  </body>
+</html>
