@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Design-Briefing · AV GmbH CRM</title>
+<title>Design-Spezifikation · AV GmbH CRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
     --accent-2: #e0c69a;
     --accent-soft: rgba(201, 168, 117, 0.12);
     --accent-glow: rgba(201, 168, 117, 0.35);
-    --warning: #d4a574;
     --display: 'Fraunces', Georgia, serif;
     --body: 'Inter Tight', -apple-system, sans-serif;
   }
@@ -86,12 +85,7 @@
     font-weight: 500;
     margin-bottom: 2rem;
   }
-  .eyebrow::before {
-    content: '';
-    width: 28px;
-    height: 1px;
-    background: var(--accent);
-  }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
 
   .intro h1 {
     font-family: var(--display);
@@ -102,16 +96,12 @@
     margin-bottom: 1.5rem;
     max-width: 16ch;
   }
-  .intro h1 em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 300;
-  }
+  .intro h1 em { font-style: italic; color: var(--accent); font-weight: 300; }
 
   .intro .lead {
     font-size: 1.15rem;
     color: var(--text-2);
-    max-width: 58ch;
+    max-width: 60ch;
     margin-bottom: 3rem;
     line-height: 1.6;
   }
@@ -186,11 +176,7 @@
   }
   .quiz.active { display: flex; }
 
-  .quiz-header {
-    max-width: 900px;
-    margin: 0 auto 3rem;
-    width: 100%;
-  }
+  .quiz-header { max-width: 900px; margin: 0 auto 3rem; width: 100%; }
 
   .progress-row {
     display: flex;
@@ -207,17 +193,9 @@
     color: var(--text-2);
     font-feature-settings: "tnum";
   }
-  .progress-row .counter strong {
-    color: var(--accent);
-    font-weight: 500;
-  }
+  .progress-row .counter strong { color: var(--accent); font-weight: 500; }
 
-  .progress-track {
-    height: 2px;
-    background: var(--border);
-    overflow: hidden;
-    border-radius: 2px;
-  }
+  .progress-track { height: 2px; background: var(--border); overflow: hidden; border-radius: 2px; }
   .progress-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
@@ -238,10 +216,7 @@
     padding: 2rem 0;
   }
 
-  .question-card {
-    width: 100%;
-    animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
+  .question-card { width: 100%; animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
   .category-tag {
     display: inline-block;
@@ -258,36 +233,26 @@
 
   .question-text {
     font-family: var(--display);
-    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-size: clamp(1.6rem, 3.8vw, 2.4rem);
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     margin-bottom: 0.85rem;
     color: var(--text);
   }
-  .question-text em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 300;
-  }
+  .question-text em { font-style: italic; color: var(--accent); font-weight: 300; }
 
   .question-help {
     color: var(--text-2);
     font-size: 1rem;
     margin-bottom: 2.5rem;
-    max-width: 60ch;
+    max-width: 62ch;
     line-height: 1.55;
   }
 
-  .options {
-    display: grid;
-    gap: 0.85rem;
-    grid-template-columns: 1fr;
-  }
+  .options { display: grid; gap: 0.85rem; grid-template-columns: 1fr; }
   .options.cols-2 { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 720px) {
-    .options.cols-2 { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 720px) { .options.cols-2 { grid-template-columns: 1fr; } }
 
   .option {
     background: var(--surface);
@@ -349,18 +314,38 @@
   }
   .option.selected .marker svg { opacity: 1; }
 
-  .option-content { flex: 1; }
+  .option-content { flex: 1; min-width: 0; }
   .option-label {
     font-weight: 500;
     color: var(--text);
     margin-bottom: 0.15rem;
     display: block;
   }
-  .option-desc {
-    font-size: 0.85rem;
-    color: var(--text-3);
-    line-height: 1.45;
+  .option-desc { font-size: 0.85rem; color: var(--text-3); line-height: 1.45; }
+
+  /* Visual option type — option with a CSS mini-mockup */
+  .options.visual { gap: 1rem; }
+  .option.visual {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
   }
+  .option.visual .option-preview {
+    height: 110px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .option.visual .option-body {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .option.visual.selected .option-preview { background: var(--surface-2); }
 
   /* Text input */
   .text-input, textarea.text-input {
@@ -407,14 +392,9 @@
     flex-shrink: 0;
   }
   .color-preview input[type="color"] {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: none;
-    cursor: pointer;
-    opacity: 0;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: none; background: none; cursor: pointer; opacity: 0;
   }
   .color-info { flex: 1; min-width: 200px; }
   .color-info .label {
@@ -441,15 +421,9 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.9rem;
   }
-  .color-info .swatches {
-    display: flex;
-    gap: 0.4rem;
-    margin-top: 0.75rem;
-    flex-wrap: wrap;
-  }
+  .color-info .swatches { display: flex; gap: 0.4rem; margin-top: 0.75rem; flex-wrap: wrap; }
   .color-info .preset {
-    width: 28px;
-    height: 28px;
+    width: 28px; height: 28px;
     border-radius: 6px;
     border: 1px solid var(--border-strong);
     cursor: pointer;
@@ -470,10 +444,7 @@
     align-items: baseline;
     margin-bottom: 1.25rem;
   }
-  .slider-row .left, .slider-row .right {
-    font-size: 0.85rem;
-    color: var(--text-3);
-  }
+  .slider-row .left, .slider-row .right { font-size: 0.85rem; color: var(--text-3); }
   .slider-row .value {
     font-family: var(--display);
     font-size: 2.2rem;
@@ -483,11 +454,9 @@
   }
   input[type="range"] {
     -webkit-appearance: none;
-    width: 100%;
-    height: 4px;
+    width: 100%; height: 4px;
     background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 0%), var(--border) var(--pct, 0%), var(--border) 100%);
-    border-radius: 2px;
-    outline: none;
+    border-radius: 2px; outline: none;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -524,13 +493,11 @@
     align-items: center;
     gap: 1rem;
   }
-
   .quiz-footer .hint {
     font-size: 0.82rem;
     color: var(--text-3);
     font-style: italic;
   }
-
   .nav-btns { display: flex; gap: 0.75rem; }
   .btn-nav {
     background: transparent;
@@ -544,16 +511,9 @@
     cursor: pointer;
     transition: all 0.2s ease;
   }
-  .btn-nav:hover:not(:disabled) {
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
+  .btn-nav:hover:not(:disabled) { color: var(--text); border-color: var(--border-strong); }
   .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
-  .btn-next {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-  }
+  .btn-next { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .btn-next:hover:not(:disabled) { background: var(--accent-2); }
 
   /* ===== RESULT ===== */
@@ -588,16 +548,9 @@
     max-width: 60ch;
     margin-bottom: 2rem;
   }
-  .result-actions {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
+  .result-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
-  .summary-section {
-    margin-bottom: 4rem;
-    page-break-inside: avoid;
-  }
+  .summary-section { margin-bottom: 4rem; page-break-inside: avoid; }
   .summary-section h2 {
     font-family: var(--display);
     font-size: 0.85rem;
@@ -676,23 +629,16 @@
     color: var(--text-3);
     margin-bottom: 0.85rem;
   }
-  .palette {
-    display: flex;
-    gap: 0.4rem;
-    margin-top: 0.75rem;
-  }
+  .palette { display: flex; gap: 0.4rem; margin-top: 0.75rem; }
   .swatch {
-    width: 100%;
-    height: 56px;
+    width: 100%; height: 56px;
     border-radius: 8px;
     flex: 1;
     border: 1px solid rgba(255,255,255,0.08);
     position: relative;
   }
   .swatch .hex {
-    position: absolute;
-    bottom: 4px;
-    left: 6px;
+    position: absolute; bottom: 4px; left: 6px;
     font-size: 0.65rem;
     font-family: var(--body);
     color: rgba(255,255,255,0.7);
@@ -740,11 +686,7 @@
     display: block;
     margin-bottom: 0.3rem;
   }
-  .rec-item .body p {
-    color: var(--text-2);
-    line-height: 1.55;
-    font-size: 0.95rem;
-  }
+  .rec-item .body p { color: var(--text-2); line-height: 1.55; font-size: 0.95rem; }
 
   /* Submit modal */
   .modal-overlay {
@@ -775,11 +717,7 @@
     font-weight: 400;
     margin-bottom: 0.6rem;
   }
-  .modal p {
-    color: var(--text-2);
-    margin-bottom: 1.75rem;
-    line-height: 1.55;
-  }
+  .modal p { color: var(--text-2); margin-bottom: 1.75rem; line-height: 1.55; }
   .modal .field { margin-bottom: 1.25rem; }
   .modal .field label {
     display: block;
@@ -799,22 +737,15 @@
     font-family: var(--body);
     font-size: 1rem;
   }
-  .modal .field input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
+  .modal .field input:focus { outline: none; border-color: var(--accent); }
   .modal-actions { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
-  .modal-actions .btn-ghost { padding: 0.85rem 1.5rem; font-size: 0.95rem; }
-  .modal-actions .btn-primary { padding: 0.85rem 1.5rem; font-size: 0.95rem; }
-
-  /* Success state */
-  .sent-success {
-    text-align: center;
-    padding: 2rem 1rem 1rem;
+  .modal-actions .btn-ghost, .modal-actions .btn-primary {
+    padding: 0.85rem 1.5rem; font-size: 0.95rem;
   }
+
+  .sent-success { text-align: center; padding: 2rem 1rem 1rem; }
   .sent-success .icon {
-    width: 64px;
-    height: 64px;
+    width: 64px; height: 64px;
     margin: 0 auto 1.25rem;
     border-radius: 50%;
     background: var(--accent-soft);
@@ -824,17 +755,9 @@
     color: var(--accent);
   }
 
-  /* Animations */
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Print */
   @media print {
     body { background: white; color: black; }
     body::before, body::after { display: none; }
@@ -862,10 +785,10 @@
 
   <!-- ============ INTRO ============ -->
   <section id="intro" class="intro">
-    <div class="eyebrow">Design-Briefing · AV GmbH CRM</div>
-    <h1>Das perfekte <em>CRM-Design</em> in 30 Fragen.</h1>
+    <div class="eyebrow">Design-Spezifikation · AV GmbH CRM</div>
+    <h1>Das perfekte <em>CRM-Design</em> in 42 Fragen.</h1>
     <p class="lead">
-      Ein interaktives Briefing-Board für unser neues CRM-System. Beantworte 30 schnelle Fragen — von Farbpalette über Buttons bis hin zu Animationen und Mini-Features — und am Ende habt ihr eine konkrete, exportierbare Design-Spezifikation, die das System auf eure Marke trimmt.
+      Ein strukturiertes Briefing in elf Themenbereichen — von strategischer Ausrichtung über Strukturvertriebs-spezifische Anforderungen bis hin zu Mikro-Interaktionen. Das Ergebnis: eine vollständige Design-Spezifikation als Grundlage für die Umsetzung.
     </p>
 
     <div class="meta-grid">
@@ -874,15 +797,15 @@
         <div class="value">AV GmbH CRM</div>
       </div>
       <div class="item">
-        <div class="label">Fragen</div>
-        <div class="value">30 Stück</div>
+        <div class="label">Umfang</div>
+        <div class="value">42 Fragen</div>
       </div>
       <div class="item">
         <div class="label">Dauer</div>
-        <div class="value">~12 Min.</div>
+        <div class="value">~15 Min.</div>
       </div>
       <div class="item">
-        <div class="label">Output</div>
+        <div class="label">Ergebnis</div>
         <div class="value">Design-Spec</div>
       </div>
     </div>
@@ -893,27 +816,27 @@
         <span class="arrow">→</span>
       </button>
       <button class="btn btn-ghost" onclick="document.getElementById('how-it-works').scrollIntoView({behavior: 'smooth'})">
-        Wie funktioniert's?
+        Was erwartet mich?
       </button>
     </div>
 
     <div id="how-it-works" style="margin-top: 6rem; padding-top: 3rem; border-top: 1px solid var(--border);">
-      <div class="eyebrow">So funktioniert's</div>
+      <div class="eyebrow">Ablauf</div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-top: 1.5rem;">
         <div>
           <div style="font-family: var(--display); font-size: 2.5rem; color: var(--accent); font-weight: 300; line-height: 1;">01</div>
-          <h3 style="font-family: var(--display); font-size: 1.15rem; margin: 0.75rem 0 0.5rem; font-weight: 500;">Fragen durchklicken</h3>
-          <p style="color: var(--text-2); font-size: 0.95rem;">Jede Frage ist auf den CRM-Kontext und Strukturvertrieb als Zielgruppe abgestimmt. Multiple Choice, Farb-Picker, Slider, Freitext.</p>
+          <h3 style="font-family: var(--display); font-size: 1.15rem; margin: 0.75rem 0 0.5rem; font-weight: 500;">Strukturierter Ablauf</h3>
+          <p style="color: var(--text-2); font-size: 0.95rem;">Eine Frage pro Seite. Multiple-Choice, visuelle Vergleiche, Farbauswahl, Schieberegler und Freitext — abgestimmt auf den jeweiligen Themenbereich.</p>
         </div>
         <div>
           <div style="font-family: var(--display); font-size: 2.5rem; color: var(--accent); font-weight: 300; line-height: 1;">02</div>
-          <h3 style="font-family: var(--display); font-size: 1.15rem; margin: 0.75rem 0 0.5rem; font-weight: 500;">Pausierbar</h3>
-          <p style="color: var(--text-2); font-size: 0.95rem;">Vor- und zurückspringen, Antworten ändern. Der Fortschritt wird lokal gespeichert — auch wenn ihr eine Pause macht.</p>
+          <h3 style="font-family: var(--display); font-size: 1.15rem; margin: 0.75rem 0 0.5rem; font-weight: 500;">Lokale Speicherung</h3>
+          <p style="color: var(--text-2); font-size: 0.95rem;">Der Fortschritt wird automatisch gesichert. Sie können das Briefing jederzeit unterbrechen und später fortsetzen — auch nach einem Browserneustart.</p>
         </div>
         <div>
           <div style="font-family: var(--display); font-size: 2.5rem; color: var(--accent); font-weight: 300; line-height: 1;">03</div>
-          <h3 style="font-family: var(--display); font-size: 1.15rem; margin: 0.75rem 0 0.5rem; font-weight: 500;">Spec senden</h3>
-          <p style="color: var(--text-2); font-size: 0.95rem;">Am Ende: vollständige Design-Spec mit Farben, Typografie, Empfehlungen — druck- & teilbar, und direkt an Maraouan per Mail.</p>
+          <h3 style="font-family: var(--display); font-size: 1.15rem; margin: 0.75rem 0 0.5rem; font-weight: 500;">Spezifikation senden</h3>
+          <p style="color: var(--text-2); font-size: 0.95rem;">Am Ende: eine vollständige Design-Spezifikation mit Farben, Typografie und konkreten Empfehlungen — als PDF druckbar oder direkt per E-Mail übermittelt.</p>
         </div>
       </div>
     </div>
@@ -923,7 +846,7 @@
   <section id="quiz" class="quiz">
     <div class="quiz-header">
       <div class="progress-row">
-        <span class="counter"><strong id="q-current">1</strong> / <span id="q-total">30</span></span>
+        <span class="counter"><strong id="q-current">1</strong> / <span id="q-total">42</span></span>
         <span id="q-category">Strategie</span>
       </div>
       <div class="progress-track">
@@ -936,7 +859,7 @@
     </div>
 
     <div class="quiz-footer">
-      <span class="hint" id="hint-text">Wähle eine Option, um fortzufahren</span>
+      <span class="hint" id="hint-text">Eine Option auswählen, um fortzufahren</span>
       <div class="nav-btns">
         <button class="btn-nav" id="btn-back" onclick="goBack()">← Zurück</button>
         <button class="btn-nav btn-next" id="btn-next" onclick="goNext()" disabled>Weiter →</button>
@@ -948,18 +871,18 @@
   <section id="result" class="result">
     <div class="result-header">
       <div class="eyebrow">Design-Spezifikation · AV GmbH CRM</div>
-      <h1>Euer <em>perfektes CRM</em> auf einen Blick.</h1>
+      <h1>Ihre <em>Design-Spezifikation</em> auf einen Blick.</h1>
       <p class="subtitle">
-        Diese Spezifikation basiert auf euren Antworten. Sie ist die Ausgangsbasis für die Designphase — druckt sie aus, sendet sie direkt an Maraouan, oder exportiert sie als JSON.
+        Diese Spezifikation basiert auf Ihren Antworten und bildet die strategische Grundlage für die Designphase. Sie kann ausgedruckt, exportiert oder direkt an das Projektteam übermittelt werden.
       </p>
       <div class="result-actions">
         <button class="btn btn-primary" onclick="openSubmitModal()">
-          An Maraouan senden
+          An das Projektteam senden
           <span class="arrow">→</span>
         </button>
-        <button class="btn btn-ghost" onclick="window.print()">Als PDF drucken</button>
+        <button class="btn btn-ghost" onclick="window.print()">Als PDF speichern</button>
         <button class="btn btn-ghost" onclick="exportJSON()">JSON exportieren</button>
-        <button class="btn btn-ghost" onclick="restart()">Neu starten</button>
+        <button class="btn btn-ghost" onclick="restart()">Neu beginnen</button>
       </div>
     </div>
     <div id="result-content"></div>
@@ -969,19 +892,19 @@
   <div class="modal-overlay" id="submit-modal">
     <div class="modal">
       <div id="modal-form-view">
-        <h3>Briefing absenden</h3>
-        <p>Deine Antworten gehen direkt zu Maraouan auf <em style="color:var(--accent);font-style:normal">office@hisocial.at</em>. Lass uns wissen, wer du bist.</p>
+        <h3>Briefing übermitteln</h3>
+        <p>Ihre Antworten werden direkt an das Projektteam unter <em style="color:var(--accent);font-style:normal">office@hisocial.at</em> übermittelt.</p>
         <div class="field">
-          <label>Dein Name</label>
-          <input type="text" id="sub-name" placeholder="Max Mustermann" />
+          <label>Name</label>
+          <input type="text" id="sub-name" placeholder="Vor- und Nachname" />
         </div>
         <div class="field">
-          <label>E-Mail (für Rückfragen)</label>
-          <input type="email" id="sub-email" placeholder="max@example.com" />
+          <label>E-Mail-Adresse</label>
+          <input type="email" id="sub-email" placeholder="ihre@email.de" />
         </div>
         <div class="modal-actions">
           <button class="btn btn-ghost" onclick="closeSubmitModal()" style="flex:1">Abbrechen</button>
-          <button class="btn btn-primary" onclick="submitBriefing()" id="sub-btn" style="flex:1;justify-content:center">Senden</button>
+          <button class="btn btn-primary" onclick="submitBriefing()" id="sub-btn" style="flex:1;justify-content:center">Übermitteln</button>
         </div>
       </div>
       <div id="modal-success-view" style="display:none">
@@ -991,8 +914,8 @@
               <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3>Erfolgreich versendet!</h3>
-          <p>Maraouan meldet sich zeitnah bei dir. Du kannst diese Seite jetzt schließen oder dir die Spezifikation als PDF speichern.</p>
+          <h3>Erfolgreich übermittelt</h3>
+          <p>Vielen Dank. Das Projektteam meldet sich zeitnah bei Ihnen.</p>
           <button class="btn btn-primary" onclick="closeSubmitModal()" style="margin-top:1rem">Schließen</button>
         </div>
       </div>
@@ -1002,379 +925,585 @@
 </div>
 
 <script>
-// ============== 30 QUESTIONS ==============
+// ============== 42 QUESTIONS ==============
 const QUESTIONS = [
-  // BLOCK 1: STRATEGIE (4)
+  // ============ BLOCK 1: STRATEGISCHE AUSRICHTUNG (4) ============
   {
     category: "Strategie",
-    text: "Was ist das <em>Hauptziel</em> des CRM-Designs?",
-    help: "Wofür soll das Design im Kern arbeiten?",
+    text: "Welches <em>übergeordnete Ziel</em> soll das Design primär unterstützen?",
+    help: "Diese Entscheidung bestimmt die übergreifende Designsprache und die Hierarchie der Funktionen im Interface.",
     type: "single",
     options: [
-      { id: "productivity", label: "Mitarbeiter sollen produktiv arbeiten", desc: "Schnelles, effizientes Tool — wenig Reibung im Alltag" },
-      { id: "professional", label: "Beim ersten Demo Eindruck machen", desc: "Modernes, professionelles Aussehen für externe Präsentationen" },
-      { id: "clarity", label: "Datenchaos in Übersichten verwandeln", desc: "Klare Strukturen statt verstreute Information" },
-      { id: "structure", label: "Strukturvertrieb-Hierarchie spürbar machen", desc: "Team-Bäume, Karrierestufen, Empfehlungen visuell stark" }
+      { id: "productivity", label: "Effiziente, produktive Arbeitsabläufe", desc: "Reibungslose Bedienung und minimaler Klickaufwand stehen im Vordergrund" },
+      { id: "professional", label: "Professionelle Außenwirkung bei Demonstrationen", desc: "Moderne, repräsentative Optik für Präsentationen gegenüber Stakeholdern" },
+      { id: "clarity", label: "Strukturierung komplexer Datenmengen", desc: "Übersichtlichkeit und Hierarchisierung als zentraler Designansatz" },
+      { id: "structure", label: "Visualisierung der Vertriebshierarchie", desc: "Strukturvertriebs-Architektur als gestaltprägendes Element" }
     ]
   },
   {
     category: "Strategie",
-    text: "Welches Tool ist eure <em>heimliche Design-Referenz</em>?",
-    help: "Was inspiriert euch ästhetisch — auch wenn es funktional anders ist?",
+    text: "Welches <em>existierende System</em> dient als ästhetische Referenz?",
+    help: "Auch wenn die Funktionalität anders ausfällt — welches Design empfinden Sie als anschlussfähig?",
     type: "single",
     options: [
-      { id: "pipedrive", label: "Pipedrive", desc: "Klar, sales-fokussiert, freundlich" },
-      { id: "bitrix", label: "Bitrix24", desc: "Feature-reich, dicht, Power-User" },
-      { id: "hubspot", label: "HubSpot", desc: "Modern, freundlich, große Buttons" },
-      { id: "linear", label: "Linear", desc: "Minimal, schnell, dunkel, tech-modern" },
-      { id: "notion", label: "Notion", desc: "Flexibel, baukasten-artig, anpassbar" },
-      { id: "salesforce", label: "Salesforce", desc: "Enterprise, dichte Daten, komplex" }
+      { id: "pipedrive", label: "Pipedrive", desc: "Pipeline-zentriert, vertriebsorientiert, freundliche Klarheit" },
+      { id: "bitrix", label: "Bitrix24", desc: "Funktionsdicht, datenreich, für Power-User konzipiert" },
+      { id: "hubspot", label: "HubSpot", desc: "Modern, zugänglich, mit großzügigen Interaktionsflächen" },
+      { id: "linear", label: "Linear", desc: "Minimalistisch, geschwindigkeitsoptimiert, Tastatur-orientiert" },
+      { id: "notion", label: "Notion", desc: "Flexibel, modular, individuell konfigurierbar" },
+      { id: "salesforce", label: "Salesforce", desc: "Enterprise-Standard, hochkomplex, datenintensiv" }
     ]
   },
   {
     category: "Strategie",
-    text: "Wie soll sich das CRM beim <em>ersten Login</em> anfühlen?",
-    help: "Der erste Eindruck prägt, ob jemand das System mag oder meidet.",
+    text: "Welcher <em>Eindruck</em> soll beim ersten Login dominieren?",
+    help: "Der erste Eindruck prägt die langfristige Akzeptanz des Systems.",
     type: "single",
     options: [
-      { id: "respect", label: "Wie professionelle Software, die ich respektiere", desc: "Excel-Feeling, ernst zu nehmen, dichte Daten" },
-      { id: "daily", label: "Wie eine App, die mir den Tag leichter macht", desc: "Modern, hilfsbereit, freundliche Sprache" },
-      { id: "custom", label: "Wie ein Tool, das ich mir selbst gebaut habe", desc: "Baukasten, anpassbar, persönlich" },
-      { id: "cockpit", label: "Wie ein Cockpit voller Möglichkeiten", desc: "Dichte Daten, KPIs, Aktionen — alles auf einen Blick" }
+      { id: "respect", label: "Eine professionelle Software, die ernst genommen wird", desc: "Klassische Tabellenstruktur, dichte Informationsdarstellung" },
+      { id: "daily", label: "Eine Anwendung, die den Arbeitsalltag erleichtert", desc: "Moderne, unterstützende Mikrointeraktionen und freundliche Sprache" },
+      { id: "custom", label: "Ein individuell konfigurierbares Werkzeug", desc: "Modulare, anpassbare Oberfläche mit Personalisierungsoptionen" },
+      { id: "cockpit", label: "Ein Cockpit voller Möglichkeiten", desc: "Dichte Kennzahlen, Aktionen und Übersichten auf einen Blick" }
     ]
   },
   {
     category: "Strategie",
-    text: "Drei <em>Wörter</em>, die das CRM verkörpern soll",
-    help: "Kein Marketing-Sprech — was wirklich zählt. Komma-getrennt.",
+    text: "Welche <em>drei Eigenschaften</em> soll die Marke in der Software verkörpern?",
+    help: "Drei prägnante Begriffe, die als Leitprinzipien für Designentscheidungen dienen. Komma-getrennt.",
     type: "text",
-    placeholder: "z.B. schnell, klar, ehrlich"
+    placeholder: "z. B. präzise, vertrauensvoll, effizient"
   },
 
-  // BLOCK 2: ZIELGRUPPE (2)
+  // ============ BLOCK 2: ZIELGRUPPE (2) ============
   {
     category: "Zielgruppe",
-    text: "Wer wird das CRM <em>am häufigsten</em> benutzen?",
-    help: "Mehrfachauswahl. Bestimmt Sprache und Komplexitäts-Level.",
+    text: "Welche <em>Nutzergruppen</em> werden das System primär bedienen?",
+    help: "Mehrfachauswahl möglich. Bestimmt Komplexitätsgrad, Sprache und Funktionsumfang der Standardansichten.",
     type: "multi",
     options: [
-      { id: "pros", label: "Strukturvertriebs-Profis", desc: "Erfahrene, kennen die Branche, hohe Anforderungen" },
-      { id: "newbies", label: "Quereinsteiger & Berufsanfänger", desc: "Brauchen Hand-Holding, klare Wege" },
-      { id: "leaders", label: "Führungskräfte (Bezirks-/Regionalleiter)", desc: "Reporting, Team-Übersicht, Provisionen" },
-      { id: "management", label: "Geschäftsführung", desc: "KPIs, Gesamtübersicht, Compliance" },
-      { id: "field", label: "Mitarbeiter im Außendienst", desc: "Tablet/Mobile, schnelle Eingaben unterwegs" }
+      { id: "pros", label: "Erfahrene Vertriebsmitarbeiter", desc: "Branchenkenner mit hohen funktionalen Anforderungen" },
+      { id: "newbies", label: "Quereinsteiger und Berufsanfänger", desc: "Benötigen geführte Abläufe und kontextuelle Hilfestellung" },
+      { id: "leaders", label: "Mittlere Führungsebene (Bezirks-/Regionalleitung)", desc: "Reporting, Teamführung, Provisionsübersichten" },
+      { id: "management", label: "Geschäftsführung", desc: "Strategische Kennzahlen, Compliance, Gesamtreporting" },
+      { id: "field", label: "Außendienst", desc: "Mobile Nutzung beim Kundentermin, Tablet- und Smartphone-Optimierung" }
     ]
   },
   {
     category: "Zielgruppe",
-    text: "Wie <em>technikaffin</em> ist das Team im Schnitt?",
-    help: "Bestimmt, wie viel Erklärung und wie viel Power-Features ihr braucht.",
+    text: "Wie ausgeprägt ist die <em>technische Affinität</em> der Hauptzielgruppe?",
+    help: "Bestimmt die Tiefe verfügbarer Power-User-Funktionen und den Bedarf an erklärenden Elementen.",
     type: "single",
     options: [
-      { id: "low", label: "Eher gering", desc: "Klare Wege, einfache Sprache, keine Tastatur-Shortcuts" },
-      { id: "mid", label: "Durchschnittlich", desc: "Standard-Software gewohnt, lernen schnell dazu" },
-      { id: "high", label: "Sehr technikaffin", desc: "Wollen Power-Features, Shortcuts, Customizing" }
+      { id: "low", label: "Niedrig", desc: "Vorrangig geführte Abläufe, klare Beschriftungen, keine versteckten Funktionen" },
+      { id: "mid", label: "Durchschnittlich", desc: "Standardsoftware-Routine vorhanden, schnelle Lernkurve" },
+      { id: "high", label: "Hoch", desc: "Tastenkombinationen, Personalisierung und erweiterte Funktionen erwünscht" }
     ]
   },
 
-  // BLOCK 3: TONALITÄT (3)
+  // ============ BLOCK 3: NUTZUNGSKONTEXT (4) — NEU ============
   {
-    category: "Tonalität",
-    text: "<em>Du</em> oder <em>Sie</em> in der Anrede?",
-    help: "Bestimmt den Grundton aller UI-Texte und Notifications.",
+    category: "Nutzungskontext",
+    text: "In welchem <em>Setting</em> wird das System überwiegend genutzt?",
+    help: "Das primäre Einsatzumfeld beeinflusst Schriftgrößen, Touch-Targets und Layoutdichte erheblich.",
     type: "single",
     options: [
-      { id: "sie", label: "Klassisches „Sie”", desc: "Konservativ, professionell, passt zu Finanzdienstleistung" },
-      { id: "du", label: "Modernes „Du”", desc: "Auf Augenhöhe, jung, freundlich" },
-      { id: "wir", label: "Wir-Form", desc: "Team-Sprache, gemeinsam, neutral zwischen Du und Sie" }
+      { id: "office", label: "Stationärer Büroarbeitsplatz", desc: "Mehrere Bildschirme, Maus und Tastatur, ruhiges Umfeld" },
+      { id: "homeoffice", label: "Homeoffice-Umgebung", desc: "Wechselnde Arbeitsplätze, häufig Laptop-Nutzung" },
+      { id: "field", label: "Mobile Nutzung im Außendienst", desc: "Tablet oder Smartphone, wechselnde Lichtverhältnisse" },
+      { id: "hybrid", label: "Hybride Nutzung", desc: "Gleichermaßen Büro, mobil und beim Kundentermin" }
     ]
   },
   {
-    category: "Tonalität",
-    text: "Wie <em>spricht das CRM</em> mit dem User?",
-    help: "Die Mikro-Sprache in Buttons, Notifications, Empty States.",
+    category: "Nutzungskontext",
+    text: "Wann findet die <em>intensivste Nutzung</em> statt?",
+    help: "Tageszeit-Muster beeinflussen die Empfehlung für hellen oder dunklen Modus als Voreinstellung.",
     type: "single",
     options: [
-      { id: "formal", label: "Formell und sachlich", desc: "Banking-Style, professionell, keine Witze" },
-      { id: "friendly", label: "Freundlich und unterstützend", desc: "Hilfsbereit, kleine Begrüßungen, menschlich" },
-      { id: "direct", label: "Knapp und direkt", desc: "Wenig Worte, klare Anweisungen, Power-User" },
-      { id: "motivating", label: "Motivierend", desc: "Verkaufs-Spirit, Erfolgs-Vibes, „Geil gemacht!”" }
+      { id: "morning", label: "Vormittags (8–12 Uhr)", desc: "Strukturierter Arbeitsbeginn, hohe Konzentration" },
+      { id: "afternoon", label: "Nachmittags (12–18 Uhr)", desc: "Hauptarbeitszeit, kundenbezogene Tätigkeiten" },
+      { id: "evening", label: "Abends (18–22 Uhr)", desc: "Nachbereitung, Auswertung, gedämpfte Umgebung" },
+      { id: "throughout", label: "Über den gesamten Tag verteilt", desc: "Keine klare Häufung erkennbar" }
     ]
   },
   {
-    category: "Tonalität",
-    text: "Was passiert wenn ein <em>Vertrag abgeschlossen</em> wird?",
-    help: "Erfolgs-Feedback ist der Verkaufs-Dopamin-Hit.",
+    category: "Nutzungskontext",
+    text: "Wie häufig erfolgt die Nutzung <em>in Anwesenheit von Kunden</em>?",
+    help: "Bei direktem Kundenkontakt sind Privatsphäre-relevante Bereiche, sensible Datendarstellung und visuelle Klarheit zentral.",
     type: "single",
     options: [
-      { id: "toast", label: "Dezenter Toast", desc: "„Vertrag erstellt” unten rechts, verschwindet nach 3s" },
-      { id: "checkmark", label: "Animierter Haken", desc: "Größerer Erfolgs-Moment mit Animation" },
-      { id: "confetti", label: "Konfetti / Celebration", desc: "Visueller „Wow”-Moment, Verkäufer-Hype" },
-      { id: "silent", label: "Nur Statuswechsel", desc: "Keine Geräuschkulisse, einfach weiterarbeiten" }
+      { id: "always", label: "Regelmäßig bei Beratungsgesprächen", desc: "Der Kunde sieht den Bildschirm — Inhalte müssen präsentationstauglich sein" },
+      { id: "sometimes", label: "Gelegentlich, beispielsweise bei Vertragsabschlüssen", desc: "Selektive Sichtbarkeit erforderlich, sensible Bereiche schützbar" },
+      { id: "rarely", label: "Selten — überwiegend interne Nutzung", desc: "Optimierung auf interne Effizienz, keine Präsentationsoptik nötig" }
+    ]
+  },
+  {
+    category: "Nutzungskontext",
+    text: "Welches <em>Endgerät</em> dominiert in der täglichen Nutzung?",
+    help: "Bestimmt die Priorisierung von Desktop-First vs. Mobile-First in der Designumsetzung.",
+    type: "single",
+    options: [
+      { id: "desktop", label: "Desktop / Laptop", desc: "Vollständige Funktionsbreite, dichte Layouts möglich" },
+      { id: "balanced", label: "Ausgewogene Mischung", desc: "Responsive Design mit gleichgewichteten Anforderungen" },
+      { id: "tablet", label: "Tablet (iPad o. ä.)", desc: "Touch-optimierte Bedienelemente, größere Hit-Areas" },
+      { id: "mobile", label: "Smartphone", desc: "Mobile-First-Ansatz, reduzierter Funktionsumfang pro Screen" }
     ]
   },
 
-  // BLOCK 4: VISUAL DESIGN (8)
+  // ============ BLOCK 4: STRUKTURVERTRIEBS-DNA (5) — NEU ============
   {
-    category: "Visual Design",
-    text: "<em>Light</em> oder <em>Dark Mode</em> als Default?",
-    help: "Der Standard-Modus prägt die ganze Wahrnehmung.",
+    category: "Strukturvertriebs-DNA",
+    text: "Wie sollen <em>Karrierestufen</em> im Interface dargestellt werden?",
+    help: "Die Visualisierung der Hierarchie ist im Strukturvertrieb ein Kernmotivationselement und prägt Status und Anerkennung.",
     type: "single",
     options: [
-      { id: "light", label: "Light Mode", desc: "Hell, freundlich, klassisch — wie Excel" },
-      { id: "dark", label: "Dark Mode", desc: "Fokussiert, premium, modern, augenschonend" },
-      { id: "both", label: "Beide gleichwertig", desc: "User entscheidet, Toggle in den Settings" },
-      { id: "system", label: "Vom System abhängig", desc: "Folgt dem OS-Setting automatisch" }
+      { id: "badges", label: "Als dezente Badges neben dem Namen", desc: "Subtil und stets sichtbar, ohne den Fokus zu dominieren" },
+      { id: "prominent", label: "Prominent in eigenem Bereich", desc: "Eigene Sektion im Profil, klare Aufstiegspfade kommuniziert" },
+      { id: "minimal", label: "Minimalistisch und zurückhaltend", desc: "Nur in Detailansichten sichtbar, keine permanente Präsenz" },
+      { id: "gamified", label: "Spielerisch mit Fortschrittsanzeigen", desc: "Visualisierte Wege zur nächsten Stufe, Punktesysteme" }
     ]
   },
   {
-    category: "Visual Design",
+    category: "Strukturvertriebs-DNA",
+    text: "Welche Darstellungsform passt am besten zur <em>Team-Hierarchie</em>?",
+    help: "Die Struktur eines Strukturvertriebs ist hierarchisch — wie soll diese Architektur vermittelt werden?",
+    type: "single",
+    options: [
+      { id: "tree", label: "Klassischer Organigramm-Baum", desc: "Vertikale Hierarchie mit Verbindungslinien zwischen Ebenen" },
+      { id: "list", label: "Eingerückte Listenstruktur", desc: "Tabellarische Darstellung mit Einrückungen pro Ebene" },
+      { id: "cards", label: "Karten mit Beziehungspfeilen", desc: "Visuelle Personenkarten, verbunden durch Pfeilbeziehungen" },
+      { id: "network", label: "Netzwerkartig mit zentralem Fokus", desc: "Ausgewähltes Mitglied im Zentrum, Beziehungen radial dargestellt" }
+    ]
+  },
+  {
+    category: "Strukturvertriebs-DNA",
+    text: "Wie soll die Darstellung von <em>Provisionen</em> wirken?",
+    help: "Provisionsanzeigen sind im Vertrieb tägliche Touchpoints — Tonalität und Visualisierung haben hohe psychologische Bedeutung.",
+    type: "single",
+    options: [
+      { id: "factual", label: "Sachlich und tabellarisch", desc: "Klare Zahlen, keine Visualisierungen, finanzbericht-ähnlich" },
+      { id: "motivating", label: "Motivierend mit Verlaufsgrafiken", desc: "Trends, Vergleiche zum Vormonat, positive Hervorhebungen" },
+      { id: "comparative", label: "Vergleichend zum Team-Durchschnitt", desc: "Eigene Performance im Verhältnis zur Teamleistung" },
+      { id: "minimal", label: "Reduziert und privat", desc: "Diskrete Darstellung, primäre Funktion ohne emotionale Komponente" }
+    ]
+  },
+  {
+    category: "Strukturvertriebs-DNA",
+    text: "Wie <em>prominent</em> sollen individuelle Erfolge sichtbar sein?",
+    help: "Die Balance zwischen Anerkennung und Diskretion prägt die Teamkultur erheblich.",
+    type: "single",
+    options: [
+      { id: "leaderboard", label: "Sehr prominent — Rangliste im Dashboard", desc: "Top-Performer als zentrales Element, ständig sichtbar" },
+      { id: "achievements", label: "Über Auszeichnungen und Meilensteine", desc: "Erfolge werden gewürdigt, aber nicht als Wettbewerb inszeniert" },
+      { id: "private", label: "Persönliches Feedback ohne öffentliche Rangfolge", desc: "Eigene Erfolge sichtbar, kein Vergleich mit Kollegen" },
+      { id: "manager_only", label: "Nur für Führungskräfte einsehbar", desc: "Performance-Vergleiche bleiben der Leitungsebene vorbehalten" }
+    ]
+  },
+  {
+    category: "Strukturvertriebs-DNA",
+    text: "Welche Rolle spielt das <em>Empfehlungs-Tracking</em> im Interface?",
+    help: "Empfehlungen sind im Strukturvertrieb ein zentrales Akquisemodell — wie soll dieser Prozess gestaltet werden?",
+    type: "single",
+    options: [
+      { id: "central", label: "Zentrales Modul mit eigener Hauptnavigation", desc: "Empfehlungen als gleichberechtigter Bereich neben Leads und Kunden" },
+      { id: "integrated", label: "Integriert in die Lead-Erfassung", desc: "Empfehlungs-Quelle als Standard-Feld bei jedem neuen Kontakt" },
+      { id: "rewards", label: "Mit sichtbarem Belohnungssystem", desc: "Visualisierte Provisionen pro erfolgreicher Empfehlung" },
+      { id: "background", label: "Im Hintergrund — nur für Reporting", desc: "Daten werden erfasst, aber nicht als UI-Schwerpunkt inszeniert" }
+    ]
+  },
+
+  // ============ BLOCK 5: TONALITÄT (3) ============
+  {
+    category: "Tonalität",
+    text: "Welche <em>Anredeform</em> soll das System verwenden?",
+    help: "Bestimmt den Grundton sämtlicher UI-Texte, Benachrichtigungen und Hilfehinweise.",
+    type: "single",
+    options: [
+      { id: "sie", label: "Förmliches „Sie”", desc: "Klassisch, professionell, branchenüblich im Finanzsektor" },
+      { id: "du", label: "Modernes „Du”", desc: "Direkter, kollegialer, jüngeren Zielgruppen entgegenkommend" },
+      { id: "wir", label: "Inklusives „Wir”", desc: "Teamorientiert, neutralisiert die Anredeentscheidung" }
+    ]
+  },
+  {
+    category: "Tonalität",
+    text: "Welche <em>kommunikative Grundhaltung</em> soll im Interface dominieren?",
+    help: "Die Mikrokopie in Schaltflächen, Benachrichtigungen und Leerzuständen prägt die Wahrnehmung der Software.",
+    type: "single",
+    options: [
+      { id: "formal", label: "Formell und sachlich", desc: "Reduziert, präzise, vergleichbar mit professionellen Finanzanwendungen" },
+      { id: "friendly", label: "Freundlich und unterstützend", desc: "Hilfsbereit, mit menschlicher Wärme im Tonfall" },
+      { id: "direct", label: "Knapp und direkt", desc: "Maximale Informationsdichte, keine schmückenden Formulierungen" },
+      { id: "motivating", label: "Motivierend und energetisch", desc: "Vertriebsorientierte Sprache mit positiver Verstärkung" }
+    ]
+  },
+  {
+    category: "Tonalität",
+    text: "Wie soll das System auf <em>erfolgreiche Aktionen</em> reagieren?",
+    help: "Insbesondere Vertragsabschlüsse sind im Vertrieb emotionale Momente — die Reaktion des Systems prägt die Wahrnehmung.",
+    type: "single",
+    options: [
+      { id: "toast", label: "Dezente Bestätigung", desc: "Kurze Toast-Nachricht, automatisch ausblendend" },
+      { id: "checkmark", label: "Animierte Bestätigung", desc: "Visuell stärkerer Erfolgsmoment durch Animation" },
+      { id: "confetti", label: "Ausdrucksstarke Feier", desc: "Konfetti-Effekt, ausgeprägter emotionaler Moment" },
+      { id: "silent", label: "Stille Statusänderung", desc: "Reine Datenaktualisierung ohne zusätzliches Feedback" }
+    ]
+  },
+
+  // ============ BLOCK 6: VISUELLE GRUNDLAGE (5) ============
+  {
+    category: "Visuelle Grundlage",
+    text: "Welche <em>Modus-Voreinstellung</em> ist gewünscht?",
+    help: "Die Standard-Darstellung beim ersten Login prägt die initiale Wahrnehmung des Systems.",
+    type: "single",
+    options: [
+      { id: "light", label: "Heller Modus", desc: "Klassisch, freundlich, an Office-Software angelehnt" },
+      { id: "dark", label: "Dunkler Modus", desc: "Konzentrationsfördernd, premium, augenschonend bei langer Nutzung" },
+      { id: "both", label: "Gleichwertige Wahlmöglichkeit", desc: "Beide Modi vollständig ausgearbeitet, Nutzer entscheidet" },
+      { id: "system", label: "Systemabhängig", desc: "Folgt automatisch der Betriebssystem-Präferenz" }
+    ]
+  },
+  {
+    category: "Visuelle Grundlage",
     text: "Welche <em>Farbwelt</em> soll dominieren?",
-    help: "Die Hauptfamilie der Farben — Akzentfarbe kommt extra.",
+    help: "Die übergeordnete Farbfamilie prägt die emotionale Wahrnehmung des gesamten Systems.",
     type: "single",
     options: [
-      { id: "excel", label: "Neutral & Excel-Style", desc: "Grau, Weiß, Schwarz — funktional, ernst" },
-      { id: "premium", label: "Tief & Premium", desc: "Anthrazit, dunkle Töne, ein klarer Akzent" },
-      { id: "warm", label: "Warm & Einladend", desc: "Beige, Sand, Cream — menschlich, weich" },
-      { id: "clean", label: "Klar & Professionell", desc: "Weiß, Blau, Mint — sauber, klinisch" }
+      { id: "excel", label: "Neutrale Bürofarbpalette", desc: "Grau-, Weiß- und Schwarztöne, funktional und seriös" },
+      { id: "premium", label: "Tiefe Premium-Töne", desc: "Anthrazit und gedämpfte Farben, repräsentativ" },
+      { id: "warm", label: "Warme, einladende Farben", desc: "Beige-, Sand- und Cremetöne, menschlich und zugänglich" },
+      { id: "clean", label: "Klare professionelle Farben", desc: "Weiß-, Blau- und Minttöne, sauber und vertrauensstiftend" }
     ]
   },
   {
-    category: "Visual Design",
-    text: "Eure <em>Akzentfarbe</em> (für CTAs, Status, Highlights)",
-    help: "Eine einzige Farbe, die durch das ganze System läuft. Pick eine, oder gib einen Hex-Code ein.",
+    category: "Visuelle Grundlage",
+    text: "<em>Akzentfarbe</em> für interaktive Elemente",
+    help: "Die zentrale Signalfarbe für Schaltflächen, aktive Zustände und Statushervorhebungen. Wählbar über Farbpicker oder Hex-Eingabe.",
     type: "color",
     presets: ["#c9a875", "#1a1a1a", "#2563eb", "#059669", "#dc2626", "#7c3aed", "#ea580c", "#0891b2"]
   },
   {
-    category: "Visual Design",
-    text: "<em>Typografie-Charakter</em>",
-    help: "Schrift transportiert genauso viel Botschaft wie Farbe.",
+    category: "Visuelle Grundlage",
+    text: "Welcher <em>Typografie-Charakter</em> passt zur Marke?",
+    help: "Schriftwahl trägt erheblich zur Wahrnehmung von Seriosität, Modernität und Markenpersönlichkeit bei.",
     type: "single",
     options: [
-      { id: "classic-sans", label: "Klassische Sans (Inter, Söhne)", desc: "Standard, geht überall, neutral" },
-      { id: "humanist", label: "Humanistische Sans (IBM Plex, Public Sans)", desc: "Freundlich, gut lesbar" },
-      { id: "display-mix", label: "Display-Mix (Serif Headlines + Sans Body)", desc: "Editorial, hochwertig, charaktervoll" },
-      { id: "tech", label: "Tech-modern (Geist, Mono-Akzente)", desc: "Klar, präzise, Developer-Feel" }
+      { id: "classic-sans", label: "Klassische Sans-Serif", desc: "Inter, Söhne — universell, neutral, hervorragend lesbar" },
+      { id: "humanist", label: "Humanistische Sans-Serif", desc: "IBM Plex Sans, Public Sans — freundlich, mit menschlicher Note" },
+      { id: "display-mix", label: "Display-Mix mit Serif-Headlines", desc: "Editorial-Stil, hochwertig, charaktervoll" },
+      { id: "tech", label: "Moderne Tech-Typografie", desc: "Geist, mit Monospace-Akzenten — präzise, zeitgenössisch" }
     ]
   },
   {
-    category: "Visual Design",
-    text: "<em>Schriftgröße</em>-Gefühl",
-    help: "Wie viel Information soll auf einem Screen passen?",
+    category: "Visuelle Grundlage",
+    text: "Welches <em>Größenverhältnis</em> soll Text einnehmen?",
+    help: "Die Basisschriftgröße beeinflusst, wie viele Informationen pro Bildschirm sichtbar sind.",
     type: "single",
     options: [
-      { id: "compact", label: "Kompakt (Excel-Vibe)", desc: "13–14px Basis, viele Zeilen sichtbar" },
-      { id: "standard", label: "Standard", desc: "15–16px Basis, ausgewogen" },
-      { id: "spacious", label: "Großzügig", desc: "17–18px Basis, mehr Atemraum, weniger pro View" }
-    ]
-  },
-  {
-    category: "Visual Design",
-    text: "<em>Button-Form</em>",
-    help: "Form-Sprache prägt, wie technisch oder freundlich Buttons wirken.",
-    type: "single",
-    options: [
-      { id: "sharp", label: "Eckig (0–4px Radius)", desc: "Technisch, präzise, professionell, ernst" },
-      { id: "soft", label: "Leicht abgerundet (6–10px)", desc: "Modern, ausgewogen, freundlich" },
-      { id: "round", label: "Stark abgerundet (14–20px)", desc: "Weich, einladend, App-haft" },
-      { id: "pill", label: "Pill (komplett rund)", desc: "Sehr modern, sticht heraus, Tech-Vibe" }
-    ]
-  },
-  {
-    category: "Visual Design",
-    text: "<em>Button-Stil</em>",
-    help: "Wie sollen primäre Aktionen aussehen?",
-    type: "single",
-    options: [
-      { id: "solid", label: "Solid (gefüllt)", desc: "Akzentfarbe als Hintergrund, max. Sichtbarkeit" },
-      { id: "outline", label: "Outline (nur Border)", desc: "Dezent, weniger Lärm, edler" },
-      { id: "ghost", label: "Ghost (kein Border)", desc: "Sehr minimal, nur Text + Hover-Bg" },
-      { id: "mix", label: "Mix nach Hierarchie", desc: "Primär solid, sekundär outline, tertiär ghost" }
-    ]
-  },
-  {
-    category: "Visual Design",
-    text: "<em>Hover-Effekt</em> auf Buttons",
-    help: "Was passiert wenn die Maus drüber schwebt?",
-    type: "single",
-    options: [
-      { id: "darken", label: "Abdunkeln", desc: "Standard, sicher, dezent" },
-      { id: "scale", label: "Leicht skalieren (1.02x)", desc: "Lebendig, App-haft" },
-      { id: "shadow", label: "Subtiler Schatten", desc: "Hebt sich vom Untergrund ab" },
-      { id: "shimmer", label: "Farbverlauf-Schimmer", desc: "Premium, edel, etwas verspielt" }
+      { id: "compact", label: "Kompakt (13–14px Basis)", desc: "Maximale Informationsdichte, klassische Office-Anmutung" },
+      { id: "standard", label: "Standard (15–16px Basis)", desc: "Ausgewogenes Verhältnis aus Dichte und Lesbarkeit" },
+      { id: "spacious", label: "Großzügig (17–18px Basis)", desc: "Erhöhter Atemraum, weniger Inhalt pro Ansicht" }
     ]
   },
 
-  // BLOCK 5: LAYOUT & DICHTE (4)
+  // ============ BLOCK 7: FORM-SPRACHE (4) ============
   {
-    category: "Layout",
-    text: "<em>Datendichte</em> in Tabellen",
-    help: "Tabellen sind das Herzstück eines CRMs — wie eng oder weit?",
+    category: "Form-Sprache",
+    text: "Welche <em>Form</em> sollen Schaltflächen annehmen?",
+    help: "Die Eckenrundung prägt die wahrgenommene Tonalität — von technisch-präzise bis weich-zugänglich.",
     type: "single",
     options: [
-      { id: "dense", label: "Dense (Bitrix-Style)", desc: "Viele Zeilen sichtbar, kleine Schrift, Power-User" },
-      { id: "comfort", label: "Comfort", desc: "Genug Atemraum, gut lesbar — Standard" },
-      { id: "spacious", label: "Spacious", desc: "Luxuriös, viel Platz, weniger Daten pro Screen" }
+      { id: "sharp", label: "Eckig (0–4px Radius)", desc: "Technisch, präzise, formal" },
+      { id: "soft", label: "Leicht abgerundet (6–10px)", desc: "Ausgewogen modern, branchenüblich" },
+      { id: "round", label: "Stark abgerundet (14–20px)", desc: "Weich, einladend, app-orientiert" },
+      { id: "pill", label: "Pill-Form (vollständig rund)", desc: "Markant, modern, sticht hervor" }
+    ]
+  },
+  {
+    category: "Form-Sprache",
+    text: "Wie sollen <em>primäre Schaltflächen</em> visuell auftreten?",
+    help: "Primärbuttons sind die wichtigsten Interaktionspunkte — ihre Präsenz beeinflusst die Klickrate.",
+    type: "single",
+    options: [
+      { id: "solid", label: "Gefüllt mit Akzentfarbe", desc: "Maximale Sichtbarkeit, klarer Handlungsaufruf" },
+      { id: "outline", label: "Mit Umriss-Border", desc: "Dezenter, eleganter, weniger visueller Lärm" },
+      { id: "ghost", label: "Ohne Border, nur Text", desc: "Minimalistisch, fließt in das Layout ein" },
+      { id: "mix", label: "Hierarchisch differenziert", desc: "Primär gefüllt, sekundär Border, tertiär Ghost" }
+    ]
+  },
+  {
+    category: "Form-Sprache",
+    text: "Welche <em>Hover-Interaktion</em> soll dominieren?",
+    help: "Die Reaktion auf Mauskontakt prägt das wahrgenommene Feedback-Niveau der gesamten Software.",
+    type: "single",
+    options: [
+      { id: "darken", label: "Farbliche Abdunkelung", desc: "Standardverhalten, sicher und dezent" },
+      { id: "scale", label: "Sanfte Skalierung", desc: "Leichte Vergrößerung (1.02x), lebendigerer Eindruck" },
+      { id: "shadow", label: "Subtiler Schatten", desc: "Hebung vom Hintergrund, plastische Wirkung" },
+      { id: "shimmer", label: "Farbverlauf-Effekt", desc: "Premium-Anmutung, leicht verspielt" }
+    ]
+  },
+  {
+    category: "Form-Sprache",
+    text: "Welcher <em>Icon-Stil</em> wird bevorzugt?",
+    help: "Icons sind allgegenwärtige Mikro-Elemente — ihr Charakter trägt zur Gesamtanmutung bei.",
+    type: "single",
+    options: [
+      { id: "outline", label: "Outline (Lucide-Stil)", desc: "Linear, modern, dezent" },
+      { id: "solid", label: "Gefüllt (Solid)", desc: "Stärkere Präsenz, klarere Hervorhebung" },
+      { id: "duotone", label: "Duotone (zweifarbig)", desc: "Akzentfarbe kombiniert mit Grauton" },
+      { id: "minimal", label: "Stark reduziert", desc: "Icons nur an wesentlichen Stellen verwendet" }
+    ]
+  },
+
+  // ============ BLOCK 8: LAYOUT & DICHTE (5) ============
+  {
+    category: "Layout",
+    text: "Welche <em>Informationsdichte</em> ist in Datentabellen angemessen?",
+    help: "Tabellen sind das Hauptarbeitsinstrument im CRM — die Dichte bestimmt den Workflow.",
+    type: "single",
+    options: [
+      { id: "dense", label: "Hoch (viele Zeilen sichtbar)", desc: "Bitrix-/Excel-orientiert, für Power-User optimiert" },
+      { id: "comfort", label: "Ausgewogen", desc: "Genug Atemraum bei guter Lesbarkeit — Standard" },
+      { id: "spacious", label: "Großzügig", desc: "Maximale Lesbarkeit, weniger Inhalt pro Bildschirm" }
     ]
   },
   {
     category: "Layout",
-    text: "<em>Sidebar</em>-Stil",
-    help: "Die Navigation links — schmal oder breit?",
-    type: "single",
+    text: "Welche <em>Form</em> soll die Hauptnavigation annehmen?",
+    help: "Die Sidebar ist der primäre Orientierungspunkt im System.",
+    type: "visual",
     options: [
-      { id: "compact", label: "Kompakt (Icons + Text, schmal)", desc: "240px breit, Standard" },
-      { id: "comfort", label: "Comfort (Icons + Text + Beschreibung)", desc: "280px breit, mehr Kontext" },
-      { id: "icons", label: "Nur Icons", desc: "Sehr schmal (64px), Hover für Text" },
-      { id: "tiles", label: "Tiles (große Icons als Kacheln)", desc: "Verspielt, app-haft, mobile-friendly" }
+      {
+        id: "compact",
+        label: "Kompakt mit Icon und Text",
+        desc: "240px breit, branchenüblich, gute Lesbarkeit",
+        preview: `<div style="display:flex;height:100%;background:#0c0a08;"><div style="width:40%;background:#161310;border-right:1px solid #2e2820;padding:8px 6px;display:flex;flex-direction:column;gap:5px;"><div style="display:flex;gap:5px;align-items:center;padding:3px 6px;background:#c9a875;border-radius:4px;"><div style="width:8px;height:8px;background:#0c0a08;border-radius:2px;"></div><div style="flex:1;height:4px;background:#0c0a08;border-radius:2px;opacity:.5;"></div></div><div style="display:flex;gap:5px;align-items:center;padding:3px 6px;"><div style="width:8px;height:8px;background:#3d362c;border-radius:2px;"></div><div style="flex:1;height:4px;background:#3d362c;border-radius:2px;"></div></div><div style="display:flex;gap:5px;align-items:center;padding:3px 6px;"><div style="width:8px;height:8px;background:#3d362c;border-radius:2px;"></div><div style="flex:1;height:4px;background:#3d362c;border-radius:2px;"></div></div><div style="display:flex;gap:5px;align-items:center;padding:3px 6px;"><div style="width:8px;height:8px;background:#3d362c;border-radius:2px;"></div><div style="flex:1;height:4px;background:#3d362c;border-radius:2px;"></div></div></div><div style="flex:1;background:#0c0a08;"></div></div>`
+      },
+      {
+        id: "comfort",
+        label: "Komfort mit Beschreibungen",
+        desc: "280px breit, mehr Kontext pro Eintrag",
+        preview: `<div style="display:flex;height:100%;background:#0c0a08;"><div style="width:50%;background:#161310;border-right:1px solid #2e2820;padding:8px 8px;display:flex;flex-direction:column;gap:7px;"><div style="display:flex;gap:6px;align-items:flex-start;padding:4px 7px;background:#c9a875;border-radius:4px;"><div style="width:10px;height:10px;background:#0c0a08;border-radius:2px;flex-shrink:0;margin-top:2px;"></div><div style="flex:1;display:flex;flex-direction:column;gap:2px;"><div style="height:4px;background:#0c0a08;border-radius:2px;width:65%;opacity:.6;"></div><div style="height:2px;background:#0c0a08;border-radius:2px;width:90%;opacity:.3;"></div></div></div><div style="display:flex;gap:6px;align-items:flex-start;padding:4px 7px;"><div style="width:10px;height:10px;background:#3d362c;border-radius:2px;flex-shrink:0;margin-top:2px;"></div><div style="flex:1;display:flex;flex-direction:column;gap:2px;"><div style="height:4px;background:#3d362c;border-radius:2px;width:55%;"></div><div style="height:2px;background:#2e2820;border-radius:2px;width:80%;"></div></div></div><div style="display:flex;gap:6px;align-items:flex-start;padding:4px 7px;"><div style="width:10px;height:10px;background:#3d362c;border-radius:2px;flex-shrink:0;margin-top:2px;"></div><div style="flex:1;display:flex;flex-direction:column;gap:2px;"><div style="height:4px;background:#3d362c;border-radius:2px;width:70%;"></div><div style="height:2px;background:#2e2820;border-radius:2px;width:85%;"></div></div></div></div><div style="flex:1;background:#0c0a08;"></div></div>`
+      },
+      {
+        id: "icons",
+        label: "Nur Icons (kollabiert)",
+        desc: "64px schmal, Tooltips bei Hover",
+        preview: `<div style="display:flex;height:100%;background:#0c0a08;"><div style="width:18%;background:#161310;border-right:1px solid #2e2820;padding:8px 4px;display:flex;flex-direction:column;gap:8px;align-items:center;"><div style="width:14px;height:14px;background:#c9a875;border-radius:3px;"></div><div style="width:14px;height:14px;background:#3d362c;border-radius:3px;"></div><div style="width:14px;height:14px;background:#3d362c;border-radius:3px;"></div><div style="width:14px;height:14px;background:#3d362c;border-radius:3px;"></div><div style="width:14px;height:14px;background:#3d362c;border-radius:3px;"></div></div><div style="flex:1;background:#0c0a08;"></div></div>`
+      },
+      {
+        id: "tiles",
+        label: "Kacheln mit großen Icons",
+        desc: "Verspielt, app-orientiert, touch-freundlich",
+        preview: `<div style="display:flex;height:100%;background:#0c0a08;"><div style="width:50%;background:#161310;border-right:1px solid #2e2820;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start;"><div style="background:#c9a875;border-radius:5px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;"><div style="width:11px;height:11px;background:#0c0a08;border-radius:2px;opacity:.6;"></div><div style="height:2px;width:60%;background:#0c0a08;border-radius:1px;opacity:.3;"></div></div><div style="background:#221e18;border:1px solid #2e2820;border-radius:5px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;"><div style="width:11px;height:11px;background:#3d362c;border-radius:2px;"></div><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div></div><div style="background:#221e18;border:1px solid #2e2820;border-radius:5px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;"><div style="width:11px;height:11px;background:#3d362c;border-radius:2px;"></div><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div></div><div style="background:#221e18;border:1px solid #2e2820;border-radius:5px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;"><div style="width:11px;height:11px;background:#3d362c;border-radius:2px;"></div><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div></div></div><div style="flex:1;background:#0c0a08;"></div></div>`
+      }
     ]
   },
   {
     category: "Layout",
-    text: "<em>Karten & Panels</em>",
-    help: "Container für Inhalte — wie sollen sie aussehen?",
-    type: "single",
+    text: "Wie sollen <em>Container-Elemente</em> (Karten / Panels) gestaltet sein?",
+    help: "Karten und Panels strukturieren die meisten Inhalte im System — ihre Tiefenwirkung prägt das Gesamtbild.",
+    type: "visual",
     options: [
-      { id: "flat", label: "Flach (nur Border)", desc: "Minimal, Excel-Vibe" },
-      { id: "subtle", label: "Subtiler Schatten", desc: "Leichte Tiefe, dezent" },
-      { id: "elevation", label: "Klare Elevation mit Schatten", desc: "Hervorgehoben, App-haft" },
-      { id: "glass", label: "Glasmorphism (transparent + Blur)", desc: "Modern, Tech-Vibe, premium" }
+      {
+        id: "flat",
+        label: "Flach mit Border",
+        desc: "Minimalistisch, klare Linien, ohne Tiefenwirkung",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:14px;display:flex;align-items:center;justify-content:center;"><div style="width:80%;height:65%;background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:5px;"><div style="height:5px;width:40%;background:#c9a875;border-radius:2px;"></div><div style="height:3px;width:90%;background:#3d362c;border-radius:2px;"></div><div style="height:3px;width:75%;background:#3d362c;border-radius:2px;"></div></div></div>`
+      },
+      {
+        id: "subtle",
+        label: "Mit subtilem Schatten",
+        desc: "Leichte Tiefe, dezente Hervorhebung",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:14px;display:flex;align-items:center;justify-content:center;"><div style="width:80%;height:65%;background:#1a1611;border:1px solid #2e2820;border-radius:8px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,0.4);display:flex;flex-direction:column;gap:5px;"><div style="height:5px;width:40%;background:#c9a875;border-radius:2px;"></div><div style="height:3px;width:90%;background:#3d362c;border-radius:2px;"></div><div style="height:3px;width:75%;background:#3d362c;border-radius:2px;"></div></div></div>`
+      },
+      {
+        id: "elevation",
+        label: "Mit ausgeprägter Elevation",
+        desc: "Klare Schatten-Hierarchie, App-orientierte Tiefenwirkung",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:14px;display:flex;align-items:center;justify-content:center;"><div style="width:80%;height:65%;background:#1a1611;border:1px solid #2e2820;border-radius:10px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.04);display:flex;flex-direction:column;gap:5px;"><div style="height:5px;width:40%;background:#c9a875;border-radius:2px;"></div><div style="height:3px;width:90%;background:#3d362c;border-radius:2px;"></div><div style="height:3px;width:75%;background:#3d362c;border-radius:2px;"></div></div></div>`
+      },
+      {
+        id: "glass",
+        label: "Glas-Effekt mit Unschärfe",
+        desc: "Transparent mit Backdrop-Blur, modern und premium",
+        preview: `<div style="background:linear-gradient(135deg,#0c0a08 0%,#221e18 100%);width:100%;height:100%;padding:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;"><div style="position:absolute;top:10%;left:10%;width:40px;height:40px;background:radial-gradient(circle,rgba(201,168,117,0.5),transparent);border-radius:50%;filter:blur(8px);"></div><div style="position:relative;width:80%;height:65%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;"><div style="height:5px;width:40%;background:#c9a875;border-radius:2px;"></div><div style="height:3px;width:90%;background:rgba(255,255,255,0.2);border-radius:2px;"></div><div style="height:3px;width:75%;background:rgba(255,255,255,0.15);border-radius:2px;"></div></div></div>`
+      }
     ]
   },
   {
     category: "Layout",
-    text: "Wie <em>großzügig</em> soll der Whitespace sein?",
-    help: "Skala von 1 (Excel-eng) bis 10 (luxuriös-weit). Beeinflusst Padding, Margins, Abstand zwischen Elementen.",
+    text: "Wie <em>großzügig</em> soll der Weißraum zwischen Elementen sein?",
+    help: "Skala von 1 (sehr kompakt, Excel-Anmutung) bis 10 (sehr großzügig, Premium-Anmutung). Beeinflusst sämtliche Abstände und Polsterungen.",
     type: "slider",
     min: 1, max: 10, default: 5,
-    leftLabel: "Excel-eng",
-    rightLabel: "Luxuriös-weit"
-  },
-
-  // BLOCK 6: ANIMATIONEN (3)
-  {
-    category: "Animation",
-    text: "<em>Animations</em>-Intensität",
-    help: "Bewegung kann Premium-Gefühl verstärken — oder ablenken.",
-    type: "single",
-    options: [
-      { id: "none", label: "Keine — pur funktional", desc: "Nur Hover-States, sonst statisch" },
-      { id: "subtle", label: "Dezent (Fades, Hover)", desc: "Sanfte Übergänge, 150–200ms" },
-      { id: "moderate", label: "Moderat (Springs, Reveals)", desc: "Bewusst gesetzte Akzente" },
-      { id: "rich", label: "Reichhaltig", desc: "Aufwändige Choreografie, „Wow”-Momente" }
-    ]
+    leftLabel: "Kompakt",
+    rightLabel: "Großzügig"
   },
   {
-    category: "Animation",
-    text: "<em>Page-Übergänge</em> zwischen Modulen",
-    help: "Wenn der User von Leads zu Kunden wechselt — was passiert?",
-    type: "single",
+    category: "Layout",
+    text: "Welche <em>Komposition</em> soll das Haupt-Dashboard annehmen?",
+    help: "Das Dashboard ist die Startansicht nach dem Login — seine Struktur prägt das tägliche Arbeitsgefühl.",
+    type: "visual",
     options: [
-      { id: "instant", label: "Instant", desc: "Kein Übergang, sofort da, schnell" },
-      { id: "fade", label: "Fade", desc: "Sanftes Ein-/Ausblenden, neutral" },
-      { id: "slide", label: "Slide", desc: "Seitlich rein/raus, mehr Bewegung" },
-      { id: "crossfade", label: "Crossfade mit Scale", desc: "Premium, leichter Zoom-Effekt" }
-    ]
-  },
-  {
-    category: "Animation",
-    text: "<em>Loading-States</em>",
-    help: "Wenn Daten geladen werden — was sieht der User?",
-    type: "single",
-    options: [
-      { id: "skeleton", label: "Skeleton-Screens", desc: "Graue Platzhalter, modern, gibt Struktur" },
-      { id: "spinner", label: "Spinner", desc: "Klassisch, kompakt, sicher" },
-      { id: "progress", label: "Progressbar oben", desc: "Linear oben am Screen, dezent" },
-      { id: "text", label: "Nur Text „Lädt…”", desc: "Maximal minimal, kein Schmuck" }
+      {
+        id: "dense",
+        label: "Dichte Kennzahlen-Matrix",
+        desc: "Viele Metriken auf einen Blick, datenintensiv",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px;"><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div><div style="height:4px;width:40%;background:#c9a875;border-radius:1px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div><div style="height:4px;width:50%;background:#c9a875;border-radius:1px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div><div style="height:4px;width:45%;background:#c9a875;border-radius:1px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:2px;width:60%;background:#3d362c;border-radius:1px;"></div><div style="height:4px;width:55%;background:#c9a875;border-radius:1px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;grid-column:span 2;grid-row:span 2;padding:5px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;"><div style="height:6px;background:#c9a875;border-radius:1px;width:40%;"></div><div style="height:3px;background:#3d362c;border-radius:1px;width:90%;"></div><div style="height:3px;background:#3d362c;border-radius:1px;width:75%;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;"></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;"></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;"></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:3px;padding:3px;"></div></div>`
+      },
+      {
+        id: "cards",
+        label: "Fokussierte Karten-Komposition",
+        desc: "Vier bis sechs prominente Bereiche, klare Hierarchie",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;"><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;"></div><div style="height:9px;width:40%;background:#c9a875;border-radius:2px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;"></div><div style="height:9px;width:50%;background:#c9a875;border-radius:2px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;"></div><div style="height:9px;width:45%;background:#c9a875;border-radius:2px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;"></div><div style="height:9px;width:55%;background:#c9a875;border-radius:2px;"></div></div></div>`
+      },
+      {
+        id: "hero",
+        label: "Hero-Bereich mit Detailansichten",
+        desc: "Ein prominentes Element oben, ergänzende Bereiche darunter",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:8px;display:flex;flex-direction:column;gap:6px;"><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:7px;flex:1.4;display:flex;flex-direction:column;justify-content:center;gap:4px;"><div style="height:5px;width:35%;background:#c9a875;border-radius:2px;"></div><div style="height:9px;width:55%;background:#e0c69a;border-radius:2px;"></div><div style="height:3px;width:80%;background:#3d362c;border-radius:1px;"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:1;"><div style="background:#1a1611;border:1px solid #2e2820;border-radius:5px;padding:5px;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;margin-bottom:4px;"></div><div style="height:6px;width:40%;background:#c9a875;border-radius:1px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:5px;padding:5px;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;margin-bottom:4px;"></div><div style="height:6px;width:50%;background:#c9a875;border-radius:1px;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:5px;padding:5px;"><div style="height:3px;width:50%;background:#3d362c;border-radius:1px;margin-bottom:4px;"></div><div style="height:6px;width:45%;background:#c9a875;border-radius:1px;"></div></div></div></div>`
+      },
+      {
+        id: "split",
+        label: "Geteilte Ansicht (Liste + Detail)",
+        desc: "Linke Spalte mit Übersicht, rechts Detailbereich",
+        preview: `<div style="background:#0c0a08;width:100%;height:100%;padding:8px;display:flex;gap:6px;"><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:6px;flex:0.6;display:flex;flex-direction:column;gap:4px;"><div style="height:3px;width:60%;background:#3d362c;border-radius:1px;margin-bottom:2px;"></div><div style="height:8px;background:#c9a875;border-radius:2px;width:100%;"></div><div style="height:6px;background:#221e18;border-radius:2px;width:100%;"></div><div style="height:6px;background:#221e18;border-radius:2px;width:100%;"></div><div style="height:6px;background:#221e18;border-radius:2px;width:100%;"></div><div style="height:6px;background:#221e18;border-radius:2px;width:100%;"></div></div><div style="background:#1a1611;border:1px solid #2e2820;border-radius:6px;padding:6px;flex:1;display:flex;flex-direction:column;gap:4px;"><div style="height:6px;width:50%;background:#c9a875;border-radius:2px;"></div><div style="height:3px;width:90%;background:#3d362c;border-radius:1px;"></div><div style="height:3px;width:80%;background:#3d362c;border-radius:1px;"></div><div style="height:3px;width:85%;background:#3d362c;border-radius:1px;"></div><div style="height:3px;width:70%;background:#3d362c;border-radius:1px;"></div></div></div>`
+      }
     ]
   },
 
-  // BLOCK 7: FORMS (3)
+  // ============ BLOCK 9: BEWEGUNG (3) ============
   {
-    category: "Forms",
-    text: "<em>Input</em>-Stil",
-    help: "Wie sollen Eingabefelder aussehen?",
+    category: "Bewegung",
+    text: "Welche <em>Intensität</em> sollen Animationen aufweisen?",
+    help: "Bewegung kann Premium-Anmutung verstärken oder bei zu hoher Dosierung Konzentration stören.",
     type: "single",
     options: [
-      { id: "border", label: "Border rundum", desc: "Standard, klar, sicher" },
-      { id: "underline", label: "Nur Unterstrich (Material)", desc: "Minimal, Tech-Vibe" },
-      { id: "filled", label: "Filled mit Hintergrund", desc: "Sanft, Stripe-Style" },
-      { id: "floating", label: "Floating Label", desc: "Label springt nach oben beim Fokus" }
+      { id: "none", label: "Keine bzw. minimal", desc: "Ausschließlich Hover-Zustände, keine Übergangsanimationen" },
+      { id: "subtle", label: "Dezent", desc: "Sanfte Ein-/Ausblendungen, kleine Mikrointeraktionen (150–250ms)" },
+      { id: "moderate", label: "Moderat", desc: "Reveal-Effekte, Spring-Physik bei wichtigen Aktionen" },
+      { id: "rich", label: "Ausgeprägt", desc: "Choreografierte Sequenzen, animierte Illustrationen" }
     ]
   },
   {
-    category: "Forms",
-    text: "<em>Validierungs</em>-Stil",
-    help: "Wie sollen Fehler kommuniziert werden?",
+    category: "Bewegung",
+    text: "Wie sollen <em>Übergänge zwischen Modulen</em> erfolgen?",
+    help: "Beim Wechsel zwischen Bereichen wie Leads, Kunden oder Verträgen.",
     type: "single",
     options: [
-      { id: "inline", label: "Inline rot unter dem Feld", desc: "Direkt, kontextuell, Standard" },
-      { id: "toast", label: "Toast oben", desc: "Dezent, weg-klickbar" },
-      { id: "summary", label: "Summary oben am Formular", desc: "Übersichtlich, formell" },
-      { id: "realtime", label: "Echtzeit beim Tippen", desc: "Sofortiges Feedback, kann nervig sein" }
+      { id: "instant", label: "Sofort", desc: "Keine Übergangsanimation, maximale wahrgenommene Geschwindigkeit" },
+      { id: "fade", label: "Sanftes Überblenden", desc: "Klassisches Crossfade, neutral und unaufdringlich" },
+      { id: "slide", label: "Seitliches Einblenden", desc: "Mehr Bewegung, klare Richtungsanzeige" },
+      { id: "crossfade", label: "Crossfade mit Skalierung", desc: "Premium-Effekt, leichter Tiefen-Zoom" }
     ]
   },
   {
-    category: "Forms",
-    text: "<em>Icon</em>-Stil",
-    help: "Lucide, Heroicons, Phosphor — welcher Stil?",
+    category: "Bewegung",
+    text: "Wie sollen <em>Ladezustände</em> kommuniziert werden?",
+    help: "Während Datenabrufen — welche Form der Rückmeldung soll dem Nutzer geboten werden?",
     type: "single",
     options: [
-      { id: "outline", label: "Outline (Lucide-Style)", desc: "Klar, modern, dezent — Empfehlung" },
-      { id: "solid", label: "Solid / Filled", desc: "Stärkere Präsenz, mehr Gewicht" },
-      { id: "duotone", label: "Duotone (zweifarbig)", desc: "Akzentfarbe + Grau, etwas verspielt" },
-      { id: "minimal", label: "Minimal (nur 2-3 Icons)", desc: "Sehr reduziert, nur wo wirklich nötig" }
+      { id: "skeleton", label: "Skeleton-Platzhalter", desc: "Graue Strukturen der späteren Inhalte, moderner Standard" },
+      { id: "spinner", label: "Spinner", desc: "Klassisch, kompakt, sofort verständlich" },
+      { id: "progress", label: "Lineare Fortschrittsanzeige", desc: "Dezente Balkenanzeige am Bildschirmrand" },
+      { id: "text", label: "Textuelle Mitteilung", desc: "Schlichte Hinweistexte wie „Wird geladen ...”" }
     ]
   },
 
-  // BLOCK 8: POWER FEATURES (3)
+  // ============ BLOCK 10: FORMULARE & ZUSTÄNDE (4) ============
   {
-    category: "Mini-Features",
-    text: "Welche <em>Quality-of-Life-Features</em> sind wichtig?",
-    help: "Mehrfachauswahl. Diese Features machen den Alltag schneller.",
+    category: "Formulare",
+    text: "Welcher <em>Eingabefeld-Stil</em> ist gewünscht?",
+    help: "Eingabefelder sind im CRM allgegenwärtig und prägen die Bediengewohnheit erheblich.",
+    type: "single",
+    options: [
+      { id: "border", label: "Vollständige Umrandung", desc: "Standard, klar erkennbar, branchenüblich" },
+      { id: "underline", label: "Nur Unterlinie", desc: "Material-Design-Inspiration, minimalistisch" },
+      { id: "filled", label: "Mit Hintergrund gefüllt", desc: "Stripe-Stil, sanft hervorgehoben" },
+      { id: "floating", label: "Floating Label", desc: "Beschriftung wechselt beim Fokussieren die Position" }
+    ]
+  },
+  {
+    category: "Formulare",
+    text: "Wie sollen <em>Validierungsfehler</em> kommuniziert werden?",
+    help: "Die Fehler-Kommunikation prägt das Frustrationsniveau bei komplexen Eingaben.",
+    type: "single",
+    options: [
+      { id: "inline", label: "Inline unterhalb des Feldes", desc: "Direkt am Fehlerort, kontextuell präzise" },
+      { id: "toast", label: "Toast-Benachrichtigung", desc: "Dezent am Bildschirmrand, weg-klickbar" },
+      { id: "summary", label: "Zusammenfassung am Formular-Anfang", desc: "Übersichtlich, formell, alle Fehler auf einen Blick" },
+      { id: "realtime", label: "In Echtzeit während der Eingabe", desc: "Sofortige Rückmeldung, ggf. mit Verzögerung debounced" }
+    ]
+  },
+  {
+    category: "Zustände",
+    text: "Wie soll sich ein <em>leerer Bereich</em> beim ersten Aufruf anfühlen?",
+    help: "Empty States prägen den Onboarding-Eindruck — sie können einladend, neutral oder funktional gestaltet sein.",
+    type: "single",
+    options: [
+      { id: "welcoming", label: "Einladend mit Handlungsaufruf", desc: "Freundliche Botschaft, klarer erster Schritt, optional mit Illustration" },
+      { id: "instructional", label: "Anleitend und erklärend", desc: "Kurze Anleitung, Verlinkung zur Hilfe, edukativer Ton" },
+      { id: "minimal", label: "Minimalistisch und sachlich", desc: "Knappe Beschriftung, ein zentraler Button, keine Ablenkung" },
+      { id: "rich", label: "Reichhaltig mit Beispielen", desc: "Beispieldaten oder Demo-Inhalte zur Veranschaulichung" }
+    ]
+  },
+  {
+    category: "Zustände",
+    text: "Wie sollen <em>Systemfehler</em> dem Nutzer vermittelt werden?",
+    help: "Die Kommunikation technischer Probleme prägt das Vertrauen in die Software erheblich.",
+    type: "single",
+    options: [
+      { id: "transparent", label: "Transparent mit technischem Detail", desc: "Fehlermeldung mit Kontext, Fehlercode für Support" },
+      { id: "friendly", label: "Freundlich und entschuldigend", desc: "Menschlich formuliert, mit konkreten Lösungshinweisen" },
+      { id: "minimal", label: "Knapp und sachlich", desc: "Ein Satz, eine Aktion — keine Ausschmückung" },
+      { id: "playful", label: "Mit leichtem Humor", desc: "Sympathisch, entdramatisierend, in Maßen eingesetzt" }
+    ]
+  },
+
+  // ============ BLOCK 11: PERSONALISIERUNG (3) ============
+  {
+    category: "Personalisierung",
+    text: "Welche <em>Quality-of-Life-Funktionen</em> sind essentiell?",
+    help: "Mehrfachauswahl möglich. Diese Funktionen optimieren wiederkehrende Arbeitsabläufe.",
     type: "multi",
     options: [
-      { id: "search", label: "Globale Suche (Cmd+K)", desc: "Alles finden — Leads, Kunden, Aktionen" },
-      { id: "shortcuts", label: "Keyboard-Shortcuts überall", desc: "Power-User Tastatur-Navigation" },
-      { id: "darkmode", label: "Dark Mode Toggle", desc: "Im Header sichtbar, User entscheidet" },
-      { id: "saved_filters", label: "Filter speichern", desc: "Eigene Views für Routine-Suchen" },
-      { id: "bulk", label: "Massenaktionen", desc: "Mehrere Leads gleichzeitig zuweisen/löschen" },
-      { id: "export", label: "Export CSV/PDF", desc: "Daten rausziehen, mit Excel weiterarbeiten" },
-      { id: "audit", label: "Audit-Log sichtbar", desc: "Wer hat wann was geändert" },
-      { id: "multilang", label: "Mehrsprachig (DE/EN)", desc: "Für internationale Teams" },
-      { id: "tour", label: "Onboarding-Tour beim ersten Login", desc: "Schrittweise Einführung" },
-      { id: "notifications", label: "Notification-Center", desc: "Glocke oben rechts mit Updates" }
+      { id: "search", label: "Globale Suche (z. B. Cmd+K)", desc: "Tastatur-aktivierte Volltextsuche über alle Module" },
+      { id: "shortcuts", label: "Umfassende Tastenkombinationen", desc: "Power-User-Navigation ohne Maus" },
+      { id: "darkmode", label: "Umschaltbarer Modus (hell/dunkel)", desc: "Bequemer Zugriff auf den Modus-Wechsel" },
+      { id: "saved_filters", label: "Speicherbare Filteransichten", desc: "Wiederkehrende Suchabfragen als persönliche Ansichten" },
+      { id: "bulk", label: "Massenaktionen", desc: "Mehrere Datensätze gleichzeitig bearbeiten" },
+      { id: "export", label: "Export in CSV/PDF", desc: "Datenextraktion für externe Weiterverarbeitung" },
+      { id: "audit", label: "Sichtbares Audit-Log", desc: "Nachvollziehbarkeit aller Änderungen" },
+      { id: "multilang", label: "Mehrsprachigkeit (DE/EN)", desc: "Sprach-Umschaltung für internationale Teams" },
+      { id: "tour", label: "Onboarding-Rundgang beim ersten Login", desc: "Schrittweise Einführung in die Funktionen" },
+      { id: "notifications", label: "Benachrichtigungs-Center", desc: "Zentrale Sammelstelle für Updates und Erinnerungen" }
     ]
   },
   {
-    category: "Mini-Features",
-    text: "<em>Avatar</em> / Profilbild-Stil",
-    help: "Wie werden Personen visuell dargestellt?",
+    category: "Personalisierung",
+    text: "Wie sollen <em>Personen</em> im Interface dargestellt werden?",
+    help: "Die Darstellung von Mitarbeitern und Kontakten beeinflusst Datenschutz und visuelle Konsistenz.",
     type: "single",
     options: [
-      { id: "round", label: "Rund", desc: "Klassisch, freundlich" },
-      { id: "rounded-square", label: "Abgerundetes Quadrat", desc: "Modern, sticht heraus" },
-      { id: "square", label: "Eckig", desc: "Technisch, formell" },
-      { id: "initials", label: "Nur Initialen, kein Foto", desc: "Datenschutz-freundlich, einheitlich" }
+      { id: "round", label: "Runde Profilbilder", desc: "Klassisch, freundlich, weit verbreitet" },
+      { id: "rounded-square", label: "Abgerundete quadratische Bilder", desc: "Modern, dezent, etwas Apple-orientiert" },
+      { id: "square", label: "Eckige Profilbilder", desc: "Formal, präzise, ohne Verspielung" },
+      { id: "initials", label: "Ausschließlich Initialen, ohne Foto", desc: "Datenschutz-freundlich, visuell einheitlich" }
     ]
   },
   {
-    category: "Mini-Features",
-    text: "Was hast du sonst noch <em>im Kopf</em>?",
-    help: "Wünsche, Sorgen, „was-wäre-wenn”, Inspiration — alles erlaubt.",
+    category: "Personalisierung",
+    text: "Welche <em>weiteren Aspekte</em> sollten in dieser Spezifikation Berücksichtigung finden?",
+    help: "Freitext für Anforderungen, Inspirationen oder spezifische Wünsche, die in den vorherigen Fragen nicht abgedeckt wurden.",
     type: "text",
     multiline: true,
-    placeholder: "Freitext — alles was dir wichtig erscheint…"
+    placeholder: "Optionale Anmerkungen, Verweise auf Inspirationsquellen, spezifische Constraints ..."
   }
 ];
 
 // ============== STATE ==============
-const STORAGE_KEY = 'av-gmbh-crm-design-briefing-v1';
-let state = {
-  currentIdx: 0,
-  answers: {}
-};
+const STORAGE_KEY = 'av-gmbh-crm-design-briefing-v2';
+let state = { currentIdx: 0, answers: {} };
 
 function loadState() {
   try {
@@ -1413,11 +1542,12 @@ function renderQuestion() {
   document.getElementById('btn-back').disabled = idx === 0;
 
   const hint = document.getElementById('hint-text');
-  if (q.type === 'multi') hint.textContent = 'Mehrfachauswahl — mindestens eine Option wählen';
-  else if (q.type === 'text') hint.textContent = 'Freitext — auch leer lassen ist okay';
-  else if (q.type === 'color') hint.textContent = 'Klicke auf das Farbquadrat oder tippe einen Hex-Code ein';
-  else if (q.type === 'slider') hint.textContent = 'Schieb den Regler an die passende Position';
-  else hint.textContent = 'Wähle eine Option, um fortzufahren';
+  if (q.type === 'multi') hint.textContent = 'Mehrfachauswahl — mindestens eine Option erforderlich';
+  else if (q.type === 'text') hint.textContent = 'Freitext — kann auch leer bleiben';
+  else if (q.type === 'color') hint.textContent = 'Farbquadrat anklicken oder Hex-Code eingeben';
+  else if (q.type === 'slider') hint.textContent = 'Regler verschieben';
+  else if (q.type === 'visual') hint.textContent = 'Visuelle Vorschau auswählen';
+  else hint.textContent = 'Eine Option auswählen, um fortzufahren';
 
   let bodyHTML = `
     <div class="category-tag">${q.category} · Frage ${idx + 1}</div>
@@ -1444,6 +1574,27 @@ function renderQuestion() {
             <span class="option-label">${opt.label}</span>
             <span class="option-desc">${opt.desc}</span>
           </span>
+        </button>
+      `;
+    }).join('')}</div>`;
+  } else if (q.type === 'visual') {
+    const current = state.answers[idx] || null;
+    bodyHTML += `<div class="options cols-2 visual">${q.options.map(opt => {
+      const isSel = current === opt.id;
+      return `
+        <button class="option visual ${isSel ? 'selected' : ''}" data-id="${opt.id}" type="button">
+          <div class="option-preview">${opt.preview}</div>
+          <div class="option-body">
+            <span class="marker">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M3 8L7 12L13 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="option-content">
+              <span class="option-label">${opt.label}</span>
+              <span class="option-desc">${opt.desc}</span>
+            </span>
+          </div>
         </button>
       `;
     }).join('')}</div>`;
@@ -1492,8 +1643,8 @@ function renderQuestion() {
 
   card.innerHTML = bodyHTML;
 
-  // Wire up interactions
-  if (q.type === 'single' || q.type === 'multi') {
+  // Interactions
+  if (q.type === 'single' || q.type === 'multi' || q.type === 'visual') {
     card.querySelectorAll('.option').forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
         const r = btn.getBoundingClientRect();
@@ -1533,8 +1684,6 @@ function renderQuestion() {
     card.querySelectorAll('.preset').forEach(sw => {
       sw.addEventListener('click', () => setColor(sw.dataset.color));
     });
-
-    // Initialize answer if not set
     if (!state.answers[idx]) {
       state.answers[idx] = picker.value.toUpperCase();
       saveState();
@@ -1551,7 +1700,6 @@ function renderQuestion() {
       saveState();
       updateNextButton();
     });
-
     if (state.answers[idx] === undefined) {
       state.answers[idx] = q.default;
       saveState();
@@ -1582,7 +1730,7 @@ function updateNextButton() {
   const ans = state.answers[idx];
   let valid = false;
   if (q.type === 'multi') valid = Array.isArray(ans) && ans.length > 0;
-  else if (q.type === 'text') valid = true; // Optional
+  else if (q.type === 'text') valid = true;
   else if (q.type === 'color') valid = !!ans && /^#[0-9A-F]{6}$/i.test(ans);
   else if (q.type === 'slider') valid = typeof ans === 'number';
   else valid = !!ans;
@@ -1612,11 +1760,22 @@ function goBack() {
   }
 }
 
-// ============== RESULT GENERATION ==============
+// ============== RESULT ==============
+// Question index reference (0-based):
+// 0: goal | 1: reference | 2: feel | 3: brand-words (text)
+// 4: users (multi) | 5: tech-level
+// 6: setting | 7: time | 8: customers-present | 9: device
+// 10: career-viz | 11: hierarchy-viz | 12: provision-display | 13: success-visibility | 14: referral-tracking
+// 15: anrede | 16: tonality | 17: success-feedback
+// 18: mode | 19: color-world | 20: accent (color) | 21: typography | 22: font-size
+// 23: button-shape | 24: button-style | 25: hover | 26: icon-style
+// 27: density | 28: sidebar (visual) | 29: cards (visual) | 30: whitespace (slider) | 31: dashboard (visual)
+// 32: animation | 33: transitions | 34: loading
+// 35: input-style | 36: validation | 37: empty-state | 38: failure-state
+// 39: features (multi) | 40: avatar | 41: notes (text)
+
 function getAnswer(idx) { return state.answers[idx]; }
-function getOption(idx, id) {
-  return QUESTIONS[idx].options?.find(o => o.id === id);
-}
+function getOption(idx, id) { return QUESTIONS[idx].options?.find(o => o.id === id); }
 function getAnswerLabel(idx) {
   const ans = getAnswer(idx);
   const q = QUESTIONS[idx];
@@ -1630,172 +1789,255 @@ function getAnswerLabel(idx) {
   return getOption(idx, ans)?.label || '—';
 }
 
-// Color palette generators based on Q10 (mood) + Q11 (accent)
 function generatePalette() {
-  const mood = getAnswer(9); // Q10 — Farbwelt
-  const accent = getAnswer(10) || '#c9a875'; // Q11 — accent color
-  const lightMode = getAnswer(8); // Q9 — light/dark
-
+  const mood = getAnswer(19);
+  const accent = getAnswer(20) || '#c9a875';
   let base;
-  if (mood === 'excel') {
-    base = { dark: '#0a0a0a', primary: '#171717', neutral: '#737373', light: '#fafafa' };
-  } else if (mood === 'premium') {
-    base = { dark: '#09090b', primary: '#18181b', neutral: '#52525b', light: '#f4f4f5' };
-  } else if (mood === 'warm') {
-    base = { dark: '#1c1410', primary: '#4a3825', neutral: '#8b7560', light: '#f7f1e8' };
-  } else { // clean
-    base = { dark: '#0c1626', primary: '#1e293b', neutral: '#64748b', light: '#f8fafc' };
-  }
-
+  if (mood === 'excel') base = { dark: '#0a0a0a', primary: '#171717', neutral: '#737373', light: '#fafafa' };
+  else if (mood === 'premium') base = { dark: '#09090b', primary: '#18181b', neutral: '#52525b', light: '#f4f4f5' };
+  else if (mood === 'warm') base = { dark: '#1c1410', primary: '#4a3825', neutral: '#8b7560', light: '#f7f1e8' };
+  else base = { dark: '#0c1626', primary: '#1e293b', neutral: '#64748b', light: '#f8fafc' };
   return { ...base, accent };
 }
 
 const TYPO_MAP = {
-  'classic-sans': { display: 'Inter', body: 'Inter', char: 'Klar, präzise, neutral — geht überall' },
-  'humanist': { display: 'IBM Plex Sans', body: 'Public Sans', char: 'Freundlich, gut lesbar, leicht warm' },
+  'classic-sans': { display: 'Inter', body: 'Inter', char: 'Neutral, universell einsetzbar, hervorragend lesbar' },
+  'humanist': { display: 'IBM Plex Sans', body: 'Public Sans', char: 'Freundlich, mit menschlicher Note, gut lesbar' },
   'display-mix': { display: 'Fraunces (Serif)', body: 'Inter Tight (Sans)', char: 'Editorial, hochwertig, charaktervoll' },
-  'tech': { display: 'Geist', body: 'Geist', char: 'Modern, präzise, Developer-Feel' }
+  'tech': { display: 'Geist', body: 'Geist', char: 'Präzise, modern, mit technischer Anmutung' }
 };
 
 const RADIUS_MAP = {
-  'sharp': { value: '0–4px', name: 'Eckig / Scharf', cssVar: '4px' },
+  'sharp': { value: '0–4px', name: 'Eckig', cssVar: '4px' },
   'soft': { value: '6–10px', name: 'Leicht abgerundet', cssVar: '8px' },
   'round': { value: '14–20px', name: 'Stark abgerundet', cssVar: '16px' },
-  'pill': { value: 'Pill (komplett rund)', name: 'Pill-Shape', cssVar: '999px' }
+  'pill': { value: 'Pill (vollständig rund)', name: 'Pill-Form', cssVar: '999px' }
 };
 
 const ANIM_MAP = {
-  'none': 'Minimal — nur Hover-States, keine Scroll-Effekte',
-  'subtle': 'Dezent — sanfte Fade-Ins, kleine Mikrointeraktionen, 150–250ms',
-  'moderate': 'Moderat — Reveal-Animationen, Spring-Physics, animierte Icons',
-  'rich': 'Reichhaltig — aufwändige Scroll-Choreografie, „Wow”-Momente'
+  'none': 'Minimal — ausschließlich Hover-Zustände, keine Übergangsanimationen',
+  'subtle': 'Dezent — sanfte Ein-/Ausblendungen, Mikrointeraktionen 150–250ms',
+  'moderate': 'Moderat — Reveal-Effekte, Spring-Physik bei wichtigen Aktionen',
+  'rich': 'Ausgeprägt — choreografierte Sequenzen, animierte Illustrationen'
 };
 
 function generateInsight() {
   const ref = getOption(1, getAnswer(1))?.label || '';
   const feel = getOption(2, getAnswer(2))?.label || '';
-  const tonality = getOption(7, getAnswer(7))?.label || '';
-  const palette = getOption(9, getAnswer(9))?.label || '';
-  const density = getOption(17, getAnswer(17))?.label || '';
+  const tonality = getOption(16, getAnswer(16))?.label || '';
+  const mood = getOption(19, getAnswer(19))?.label || '';
+  const density = getOption(27, getAnswer(27))?.label || '';
   const goal = getAnswer(0);
 
   let opener = '';
-  if (goal === 'productivity') opener = 'Das CRM muss vor allem schnelle, produktive Arbeit ermöglichen.';
-  else if (goal === 'professional') opener = 'Das CRM muss bei externen Demos sofort Eindruck machen.';
-  else if (goal === 'clarity') opener = 'Das CRM muss aus Datenchaos klare Übersicht schaffen.';
-  else if (goal === 'structure') opener = 'Das CRM muss die Strukturvertrieb-Hierarchie spürbar machen.';
+  if (goal === 'productivity') opener = 'Das System priorisiert effiziente, produktive Arbeitsabläufe.';
+  else if (goal === 'professional') opener = 'Das System ist auf professionelle Außenwirkung ausgerichtet.';
+  else if (goal === 'clarity') opener = 'Das System strukturiert komplexe Datenmengen in klare Übersichten.';
+  else if (goal === 'structure') opener = 'Das System macht die Strukturvertriebs-Architektur als gestaltprägendes Element erlebbar.';
 
-  return `${opener} Es soll sich wie <em>${feel.toLowerCase()}</em> anfühlen, mit einer <em>${palette.toLowerCase()}en</em> Farbwelt und <em>${density.toLowerCase()}er</em> Datendichte. Tonal: <em>${tonality.toLowerCase()}</em>. Inspiration: <em>${ref}</em>.`;
+  return `${opener} Es soll wie <em>${feel.toLowerCase()}</em> wirken, mit einer <em>${mood.toLowerCase()}n</em> Farbpalette und <em>${density.toLowerCase()}r</em> Informationsdichte. Tonale Grundhaltung: <em>${tonality.toLowerCase()}</em>. Ästhetische Referenz: <em>${ref}</em>.`;
 }
 
 function generateRecommendations() {
   const recs = [];
   const ref = getAnswer(1);
-  const feel = getAnswer(2);
+  const users = getAnswer(4) || [];
   const techlevel = getAnswer(5);
-  const tone = getAnswer(7);
-  const success = getAnswer(8);
-  const mode = getAnswer(9);
-  const fontSize = getAnswer(13);
-  const buttonShape = getAnswer(14);
-  const buttonStyle = getAnswer(15);
-  const density = getAnswer(17);
-  const sidebar = getAnswer(18);
-  const cards = getAnswer(19);
-  const whitespace = getAnswer(20);
-  const anim = getAnswer(21);
-  const loading = getAnswer(23);
-  const validation = getAnswer(25);
-  const features = getAnswer(27) || [];
+  const setting = getAnswer(6);
+  const customersPresent = getAnswer(8);
+  const device = getAnswer(9);
+  const careerViz = getAnswer(10);
+  const hierarchyViz = getAnswer(11);
+  const provDisplay = getAnswer(12);
+  const successVis = getAnswer(13);
+  const tu = getAnswer(15);
+  const tone = getAnswer(16);
+  const successFeedback = getAnswer(17);
+  const mode = getAnswer(18);
+  const buttonShape = getAnswer(23);
+  const buttonStyle = getAnswer(24);
+  const density = getAnswer(27);
+  const whitespace = getAnswer(30);
+  const dashboard = getAnswer(31);
+  const anim = getAnswer(32);
+  const validation = getAnswer(36);
+  const emptyState = getAnswer(37);
+  const features = getAnswer(39) || [];
 
   // 1. Reference style
   const refMap = {
-    pipedrive: 'Pipedrive-Vibe: klare Pipeline, sales-fokussiert, freundliche Buttons. Kanban als zentrales Element, eher hell, sehr fokussiert auf Conversion-Funnels.',
-    bitrix: 'Bitrix-Vibe: feature-reich, dichte Tabellen, viele kleine Aktionen pro Zeile. Power-User-orientiert, weniger Whitespace, mehr Funktion pro Pixel.',
-    hubspot: 'HubSpot-Vibe: große Buttons, viel Whitespace, freundliche orange/blaue Akzente. Modern und einsteigerfreundlich, eher hell.',
-    linear: 'Linear-Vibe: dunkel, minimal, schnell. Tastatur-Shortcuts überall, Cmd+K-Search, präzise Typografie. Wenig Schmuck, viel Power.',
-    notion: 'Notion-Vibe: baukasten-artig, flexibel, anpassbar. Drag&Drop überall, leere Seiten als Startpunkt, eher hell mit subtilen Borders.',
-    salesforce: 'Salesforce-Vibe: enterprise, viele Tabs, viele Filter. Dichte Datentabellen, hohe Komplexität — Brille ohne sie wird hier nicht weit kommen.'
+    pipedrive: 'Pipedrive-Vibe: klare Pipeline, sales-fokussiert, freundliche Schaltflächen. Kanban als zentrales Element, Conversion-Funnels prominent.',
+    bitrix: 'Bitrix-Vibe: funktionsdicht, viele Aktionen pro Zeile, Power-User-orientiert. Weniger Whitespace, maximale Funktion pro Pixel.',
+    hubspot: 'HubSpot-Vibe: großzügige Schaltflächen, viel Whitespace, einsteigerfreundlich. Modern und zugänglich.',
+    linear: 'Linear-Vibe: dunkel, minimal, geschwindigkeitsoptimiert. Tastenkombinationen überall, Cmd+K-Search, präzise Typografie.',
+    notion: 'Notion-Vibe: modular und flexibel. Drag-and-Drop, leere Seiten als Startpunkt, subtile Trennlinien.',
+    salesforce: 'Salesforce-Vibe: Enterprise-Standard, viele Tabs und Filter, hochkomplex, datenintensiv.'
   };
-  if (refMap[ref]) {
-    recs.push({ title: 'Referenz-Style übernehmen', body: refMap[ref] });
+  if (refMap[ref]) recs.push({ title: 'Referenz-Stil übernehmen', body: refMap[ref] });
+
+  // 2. Context: outdoor/mobile + customers
+  if (device === 'tablet' || device === 'mobile' || setting === 'field') {
+    recs.push({
+      title: 'Mobile-First-Optimierung priorisieren',
+      body: 'Bei dominanter Nutzung auf Tablet/Smartphone: Touch-Targets mindestens 44×44px, größere Schriftgrößen ab 16px, sticky Bottom-Bar für primäre Aktionen, optimierte Tastatur-Eingabe.'
+    });
   }
 
-  // 2. Tonality + tu
-  const tu = getAnswer(6);
+  if (customersPresent === 'always') {
+    recs.push({
+      title: 'Präsentationstaugliche Ansichten',
+      body: 'Wenn Kunden regelmäßig auf den Bildschirm sehen: dedizierter „Präsentations-Modus” mit ausgeblendeten sensiblen Bereichen (Provisionen, interne Notizen, Stornoquoten). Größere Schrift, ruhigere Farbgebung für Kundenkonversationen.'
+    });
+  }
+
+  // 3. Career visualization
+  if (careerViz === 'gamified') {
+    recs.push({
+      title: 'Gamification mit Bedacht einsetzen',
+      body: 'Fortschrittsbalken und Punktesysteme motivieren erfahrene Vertriebler — bei Geschäftsführung jedoch unangemessen. Empfehlung: gamifizierte Elemente nur für VP-Stufen 1–6 sichtbar, für Führungskräfte abschaltbar.'
+    });
+  } else if (careerViz === 'prominent') {
+    recs.push({
+      title: 'Karrierestufe als Identitätsmerkmal',
+      body: 'Karrierestufe wird zur sichtbaren Marke des Mitarbeiters. Im Profil eigene Sektion mit Aufstiegspfad. Im Sidebar-Footer dezent darstellen. Bei jedem Avatar als Badge.'
+    });
+  }
+
+  // 4. Hierarchy
+  if (hierarchyViz === 'tree') {
+    recs.push({
+      title: 'Organigramm als zentrales Hierarchie-Modul',
+      body: 'Empfehlung: interaktiver, ein-/ausklappbarer Hierarchie-Baum mit Drag-and-Drop für Reassignments. Jede Ebene kollabierbar, mit Zähler („+ 12 Mitarbeiter”).'
+    });
+  } else if (hierarchyViz === 'network') {
+    recs.push({
+      title: 'Netzwerk-Visualisierung mit Force-Directed-Graph',
+      body: 'Netzwerk-Darstellungen sind elegant, aber bei mehr als 50 Knoten unübersichtlich. Begrenzung auf 2 Ebenen ab dem ausgewählten Mitglied, Zoom + Pan-Steuerung erforderlich.'
+    });
+  }
+
+  // 5. Provision display
+  if (provDisplay === 'motivating' && tone === 'formal') {
+    recs.push({
+      title: 'Konflikt: motivierende Provisionen vs. formelle Tonalität',
+      body: 'Motivierende Verlaufsgrafiken bei gleichzeitig formellem Tonfall wirken inkohärent. Empfehlung: Trends sachlich visualisieren (Liniendiagramm, Zahlenvergleiche), aber ohne emotionale Sprache („+12 %” statt „Stark gestiegen!”).'
+    });
+  } else if (provDisplay === 'comparative') {
+    recs.push({
+      title: 'Sensibilität bei Vergleichswerten',
+      body: 'Team-Vergleiche können demotivierend wirken, wenn ein Mitarbeiter konstant unter dem Durchschnitt liegt. Empfehlung: anonymisierte Vergleiche („Du liegst über/unter dem Median deines Teams”), nicht namentliche Ranglisten.'
+    });
+  }
+
+  // 6. Tonality + Anrede combinations
   if (tu === 'sie' && tone === 'friendly') {
-    recs.push({ title: 'Warm trotz Sie', body: '„Sie” muss nicht steif sein. „Wir freuen uns auf Sie”, „Lassen Sie uns gemeinsam loslegen” — formell aber menschlich.' });
+    recs.push({
+      title: 'Wärme trotz förmlicher Anrede',
+      body: 'Förmliches „Sie” schließt menschliche Wärme nicht aus. Formulierungen wie „Wir freuen uns, dass Sie zurück sind” oder „Gemeinsam erreichen Sie Ihr Ziel” verbinden Respekt mit Nähe — branchenangemessen für Finanzdienstleistung.'
+    });
   } else if (tu === 'du' && tone === 'formal') {
-    recs.push({ title: 'Direkt trotz Du', body: 'Du-Anrede mit sachlichem Ton: „Speichere deine Änderungen”, „Du hast 5 neue Leads”. Modern aber präzise.' });
-  } else if (tone === 'motivating') {
-    recs.push({ title: 'Verkaufs-Spirit', body: 'Nutze motivierende Mikro-Texte: „Stark!”, „Nächster Termin gleich da!”, „Neuer Rekord diesen Monat”. Aber nicht übertreiben — auch ein Vertriebler will nicht infantilisiert werden.' });
+    recs.push({
+      title: 'Direkter Ton bei Du-Anrede',
+      body: 'Du-Anrede mit sachlichem Ton: „Speichere deine Eingaben”, „Du hast 5 neue Anfragen”. Modern, aber präzise — passt zu technikaffinen, jüngeren Teams.'
+    });
   }
 
-  // 3. Success feedback
-  if (success === 'confetti') {
-    recs.push({ title: 'Konfetti gezielt einsetzen', body: 'Konfetti nur für die wirklich großen Momente: erster Vertrag des Monats, Karriere-Aufstieg, Team-Ziel erreicht. Bei jedem kleinen Vertrag wird es nervig.' });
-  }
-
-  // 4. Mode
+  // 7. Mode
   if (mode === 'dark') {
-    recs.push({ title: 'Dark Mode richtig machen', body: 'Bg #0c0c0d, nicht reines Schwarz. Text #f5f5f7 (nicht weiß). Borders #2a2a2e. Akzentfarbe braucht ~10-15% mehr Sättigung als im Light Mode um zu funktionieren.' });
+    recs.push({
+      title: 'Dark Mode professionell umsetzen',
+      body: 'Hintergrund nicht reines Schwarz, sondern #0c0c0d. Text bei Volltext-Lesbarkeit auf #f5f5f7. Akzentfarbe ca. 10–15 % stärker gesättigt als im hellen Modus. Borders bei #2a2a2e für klare Trennung.'
+    });
   }
 
-  // 5. Tech level
-  if (techlevel === 'high') {
-    recs.push({ title: 'Power-User-Features sichtbar', body: 'Keyboard-Shortcuts in Tooltips zeigen (z.B. „Speichern · Cmd+S”). Cmd+K-Search überall. Tastatur-Navigation in Listen.' });
+  // 8. Tech level
+  if (techlevel === 'high' && features.includes('shortcuts')) {
+    recs.push({
+      title: 'Tastenkombinationen sichtbar machen',
+      body: 'Tooltip-Anzeige der Shortcuts in allen interaktiven Elementen (z. B. „Speichern · ⌘S”). Dedizierte Shortcut-Übersicht via „?”-Taste. Cmd+K als globale Suchfunktion zentral platzieren.'
+    });
   } else if (techlevel === 'low') {
-    recs.push({ title: 'Hand-Holding für Einsteiger', body: 'Tooltips ausführlich, Onboarding-Tour beim ersten Login, „Was bedeutet das?”-Icons bei Fachbegriffen. Keine versteckten Power-Features.' });
+    recs.push({
+      title: 'Geführte Bedienung für Einsteiger',
+      body: 'Ausführliche Tooltips bei Fachbegriffen, kontextuelle Hilfetexte. Onboarding-Tour beim ersten Login. Keine versteckten Power-Features ohne entsprechende Erklärung — alles auffindbar.'
+    });
   }
 
-  // 6. Density + whitespace
+  // 9. Density + whitespace conflict
   if (density === 'dense' && whitespace >= 7) {
-    recs.push({ title: 'Vorsicht: Spannung Density vs. Whitespace', body: 'Du willst dichte Tabellen aber großzügigen Whitespace außenrum. Lösung: Tabellen kompakt, aber Page-Padding luxuriös (32-48px). Geht — aber bewusst gestalten.' });
+    recs.push({
+      title: 'Spannungsverhältnis: dichte Tabellen, großzügiger Rahmen',
+      body: 'Hohe Datendichte in Tabellen bei gleichzeitig luxuriösem Whitespace außenrum funktioniert — vorausgesetzt die Trennung ist klar: Tabellenzellen mit minimaler Polsterung (px-2 py-1), aber 48–64px Page-Padding. Die Tabelle wird zum „Konzentrations-Insel” im weiten Layout.'
+    });
   } else if (density === 'spacious') {
-    recs.push({ title: 'Spacious mit Filter-Disziplin', body: 'Wenn Tabellen luxuriös sind, sieht der User weniger Daten pro Screen. Investiere in starke Filter, gespeicherte Views und schnelle Suche — sonst wird Scrollen zur Belastung.' });
+    recs.push({
+      title: 'Filtersystem als Kompensation',
+      body: 'Bei großzügiger Datendarstellung pro Zeile sieht der Nutzer weniger Datensätze pro Bildschirm. Kompensation durch: starke Filter, gespeicherte Ansichten, prominente Suchfunktion, optionale „kompakte Ansicht” als Schalter.'
+    });
   }
 
-  // 7. Buttons
+  // 10. Buttons combo
   if (buttonShape === 'pill' && buttonStyle === 'solid') {
-    recs.push({ title: 'Pill + Solid = starkes Statement', body: 'Die Kombi schreit „klick mich”. Genug Spacing zwischen primären Buttons, sonst wirkt es laut. Sekundäre Aktionen müssen dezenter sein (outline oder ghost).' });
+    recs.push({
+      title: 'Pill-Form + gefüllt = markantes Statement',
+      body: 'Diese Kombination zieht Aufmerksamkeit. Empfehlung: ausreichend Abstand zwischen primären Schaltflächen (min. 16px), klare Hierarchie zu sekundären Aktionen (z. B. Outline), sparsamer Einsatz für maximale Wirkung.'
+    });
   }
 
-  // 8. Animation
+  // 11. Animation vs tech-level
   if (anim === 'rich' && techlevel === 'low') {
-    recs.push({ title: 'Reichhaltige Animationen vs. Einsteiger', body: 'Aufwändige Animationen können Einsteiger ablenken oder verwirren. Gib einen „Reduzierte Bewegung”-Toggle in den Settings — und respektiere `prefers-reduced-motion` automatisch.' });
+    recs.push({
+      title: 'Ausgeprägte Animationen vs. Einsteiger',
+      body: 'Reichhaltige Animationen können Einsteiger ablenken. Empfehlung: einen „Reduzierte Bewegung”-Schalter in den Systemeinstellungen, automatische Respektierung der OS-Präferenz `prefers-reduced-motion`.'
+    });
   }
 
-  // 9. Cards
-  if (cards === 'glass') {
-    recs.push({ title: 'Glasmorphism mit Vorsicht', body: 'Glas-Effekt nur auf modernen GPUs flüssig. Performance prüfen mit 100+ Cards auf einer Seite. Fallback definieren: bei schwacher Hardware → Solid Cards.' });
+  // 12. Dashboard layout
+  if (dashboard === 'dense') {
+    recs.push({
+      title: 'Dichtes Dashboard mit Sortier-Disziplin',
+      body: 'Kennzahlen-Matrix mit vielen Metriken erfordert klare visuelle Hierarchie: drei Größenklassen für KPI-Karten (groß für Hauptmetriken, mittel für Sekundärwerte, klein für Nebenmetriken). Konsistente Position für die wichtigsten 4 Karten oben.'
+    });
+  } else if (dashboard === 'split') {
+    recs.push({
+      title: 'Split-View mit responsive Fallback',
+      body: 'Geteilte Ansichten funktionieren gut auf großen Bildschirmen — auf Tablet/Mobile ist ein Stacked-Modus erforderlich. Empfehlung: Master-Detail-Pattern mit Vollbild-Wechsel auf Geräten unter 768px.'
+    });
   }
 
-  // 10. Loading
-  if (loading === 'skeleton') {
-    recs.push({ title: 'Skeleton-Screens disziplinieren', body: 'Skeleton muss der echten Layout-Struktur genau entsprechen. Sonst sieht es nach „Lädt nochmal neu” aus, wenn die Daten reinpoppen. Investiere ein paar Stunden pro Modul.' });
+  // 13. Empty states
+  if (emptyState === 'welcoming' || emptyState === 'rich') {
+    recs.push({
+      title: 'Empty States als Onboarding-Chance',
+      body: 'Leere Bereiche sind die wichtigste Gelegenheit, Funktionen zu erklären. Empfehlung: jeder Empty State zeigt 3 Elemente — eine prägnante Botschaft, einen primären Handlungsaufruf, einen sekundären Link zur Hilfe oder zum Import-Tool.'
+    });
   }
 
-  // 11. Features
-  if (Array.isArray(features) && features.length >= 5) {
-    recs.push({ title: 'Viele QoL-Features → User-Settings nötig', body: `Ihr wählt ${features.length} Power-Features. Plant eine Settings-Page wo User Features ein/aus schalten können — sonst überfordern wir 80% der User.` });
-  }
-
-  // 12. Validation
+  // 14. Validation
   if (validation === 'realtime') {
-    recs.push({ title: 'Echtzeit-Validierung debouncen', body: 'Validierung beim Tippen kann nervig sein wenn sie sofort feuert. 500ms Debounce + erst nach erstem Blur prüfen. Sonst meckert das System bei „M” schon „bitte vollständigen Namen”.' });
+    recs.push({
+      title: 'Echtzeit-Validierung intelligent debouncen',
+      body: 'Validierung beim Tippen sollte nicht bei jedem Zeichen feuern. Empfehlung: 500ms Debounce-Zeit, erste vollständige Prüfung erst nach dem ersten Blur-Event, danach laufende Korrektur bei jeder Eingabe.'
+    });
   }
 
-  // 13. Font size + density
-  if (fontSize === 'compact' && density === 'spacious') {
-    recs.push({ title: 'Konflikt: Compact Schrift + Spacious Layout', body: 'Kleine Schrift in luxuriösem Layout sieht verloren aus. Entscheidet euch: entweder kompakt (klein + dicht) oder spacious (größer + großzügig). Mischformen wirken inkonsistent.' });
+  // 15. Features count
+  if (Array.isArray(features) && features.length >= 6) {
+    recs.push({
+      title: 'Funktionsumfang konfigurierbar gestalten',
+      body: `Bei ${features.length} gewählten Quality-of-Life-Funktionen: eine dedizierte Einstellungsseite, in der Nutzer Features individuell ein-/ausschalten können. Verhindert Überforderung neuer Mitarbeiter, bietet Power-Usern die volle Funktionsbreite.`
+    });
   }
 
-  // 14. Sidebar
-  if (sidebar === 'icons') {
-    recs.push({ title: 'Icons-only Sidebar = mehr Tooltips', body: 'Wenn die Sidebar nur Icons hat, brauchen wir gute Tooltips beim Hover (mit Delay 500ms). Außerdem: Icon-Set muss eindeutig sein — keine 2 ähnlichen Icons direkt nebeneinander.' });
+  // 16. Success feedback
+  if (successFeedback === 'confetti') {
+    recs.push({
+      title: 'Konfetti gezielt dosieren',
+      body: 'Konfetti-Effekte verlieren ihre Wirkung bei inflationärem Einsatz. Empfehlung: ausgelöst nur bei Meilensteinen — erster Vertrag des Monats, Karrieresprung, Teamziel erreicht. Bei jedem kleinen Vertrag wird der Effekt zur Belästigung.'
+    });
   }
 
-  return recs.slice(0, 8);
+  return recs.slice(0, 10);
 }
 
 function showResult() {
@@ -1804,9 +2046,9 @@ function showResult() {
   document.getElementById('progress-fill').style.width = '100%';
 
   const palette = generatePalette();
-  const typo = TYPO_MAP[getAnswer(12)] || TYPO_MAP['classic-sans'];
-  const radius = RADIUS_MAP[getAnswer(14)] || RADIUS_MAP['soft'];
-  const animDesc = ANIM_MAP[getAnswer(21)] || ANIM_MAP['subtle'];
+  const typo = TYPO_MAP[getAnswer(21)] || TYPO_MAP['classic-sans'];
+  const radius = RADIUS_MAP[getAnswer(23)] || RADIUS_MAP['soft'];
+  const animDesc = ANIM_MAP[getAnswer(32)] || ANIM_MAP['subtle'];
 
   const insight = generateInsight();
   const recs = generateRecommendations();
@@ -1814,10 +2056,10 @@ function showResult() {
 
   const html = `
     <section class="summary-section">
-      <h2><span class="num">01</span> Die Kern-Strategie</h2>
+      <h2><span class="num">01</span> Kern-Strategie</h2>
       <p class="insight">${insight}</p>
       <div class="answer-card" style="margin-top:1.5rem;max-width:600px">
-        <div class="q">Drei Wörter für das CRM</div>
+        <div class="q">Drei Eigenschaften der Marke</div>
         <div class="a" style="font-size:1.4rem">${brandWords}</div>
       </div>
     </section>
@@ -1885,10 +2127,10 @@ function showResult() {
     </section>
 
     <section class="summary-section" style="margin-bottom:2rem">
-      <h2><span class="num">05</span> Briefing-Info</h2>
+      <h2><span class="num">05</span> Briefing-Information</h2>
       <div class="answer-grid">
         <div class="answer-card">
-          <div class="q">Erstellt am</div>
+          <div class="q">Erstellungsdatum</div>
           <div class="a">${new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}</div>
         </div>
         <div class="answer-card">
@@ -1896,7 +2138,7 @@ function showResult() {
           <div class="a">AV GmbH · CRM-System</div>
         </div>
         <div class="answer-card">
-          <div class="q">Fragen beantwortet</div>
+          <div class="q">Beantwortete Fragen</div>
           <div class="a">${QUESTIONS.length} / ${QUESTIONS.length}</div>
         </div>
       </div>
@@ -1919,18 +2161,18 @@ function closeSubmitModal() {
 async function submitBriefing() {
   const name = document.getElementById('sub-name').value.trim();
   const email = document.getElementById('sub-email').value.trim();
-  if (!name || !email) { alert('Bitte Name und E-Mail eintragen.'); return; }
+  if (!name || !email) { alert('Bitte Name und E-Mail-Adresse eintragen.'); return; }
 
   const btn = document.getElementById('sub-btn');
   btn.disabled = true;
-  btn.textContent = 'Wird gesendet…';
+  btn.textContent = 'Wird übermittelt …';
 
   const formData = new FormData();
-  formData.append('_subject', `🎨 Design-Briefing AV GmbH CRM — ${name}`);
+  formData.append('_subject', `Design-Briefing AV GmbH CRM — ${name}`);
   formData.append('_template', 'table');
   formData.append('_captcha', 'false');
   formData.append('Name', name);
-  formData.append('Email', email);
+  formData.append('E-Mail', email);
   formData.append('Datum', new Date().toLocaleDateString('de-DE'));
 
   QUESTIONS.forEach((q, idx) => {
@@ -1949,15 +2191,14 @@ async function submitBriefing() {
     document.getElementById('modal-success-view').style.display = 'block';
   } catch (e) {
     btn.disabled = false;
-    btn.textContent = 'Senden';
-    alert('Fehler beim Senden. Versuche es nochmal oder kontaktiere office@hisocial.at direkt.');
+    btn.textContent = 'Übermitteln';
+    alert('Fehler bei der Übermittlung. Bitte erneut versuchen oder office@hisocial.at direkt kontaktieren.');
   }
 }
 
-// ============== EXPORT ==============
 function exportJSON() {
   const data = {
-    project: 'AV GmbH · CRM Design-Briefing',
+    project: 'AV GmbH · CRM Design-Spezifikation',
     date: new Date().toISOString(),
     answers: QUESTIONS.map((q, idx) => ({
       category: q.category,
@@ -1971,13 +2212,13 @@ function exportJSON() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `av-gmbh-design-briefing-${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `av-gmbh-design-spezifikation-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
 function restart() {
-  if (confirm('Wirklich neu starten? Alle Antworten werden gelöscht.')) {
+  if (confirm('Wirklich neu beginnen? Alle Antworten werden gelöscht.')) {
     clearState();
     state = { currentIdx: 0, answers: {} };
     document.getElementById('result').classList.remove('active');
@@ -1991,7 +2232,7 @@ function restart() {
 document.addEventListener('keydown', (e) => {
   if (!document.getElementById('quiz').classList.contains('active')) return;
   const tag = e.target.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA') return; // Don't intercept while typing
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
   if (e.key === 'ArrowRight' && !document.getElementById('btn-next').disabled) goNext();
   if (e.key === 'ArrowLeft' && !document.getElementById('btn-back').disabled) goBack();
@@ -2016,7 +2257,7 @@ if (state.currentIdx > 0 || Object.keys(state.answers).length > 0) {
       display: flex; gap: 1rem; align-items: center;
     `;
     banner.innerHTML = `
-      <span style="color: var(--text-2);">Du hast ein laufendes Briefing (${state.currentIdx + 1}/${QUESTIONS.length})</span>
+      <span style="color: var(--text-2);">Briefing in Bearbeitung (${state.currentIdx + 1}/${QUESTIONS.length})</span>
       <button onclick="startQuiz(); this.parentElement.remove();" style="background: var(--accent); color: var(--bg); border: none; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; font-weight: 500; font-family: var(--body);">Fortsetzen</button>
       <button onclick="clearState(); state={currentIdx:0,answers:{}}; this.parentElement.remove();" style="background: transparent; color: var(--text-3); border: none; cursor: pointer; font-family: var(--body); font-size: 0.85rem;">Verwerfen</button>
     `;
